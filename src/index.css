@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Patrick+Hand&family=Bebas+Neue&family=Satisfy&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-handwritten: "Patrick Hand", cursive;
+  --font-sans: "Outfit", sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: #fcfbfa;
+  color: #1f2937;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body.dark {
+  background-color: #121214;
+  color: #f3f4f6;
+}
+
+.sketch-border {
+  border: 2px solid currentColor;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+.sketch-border-sm {
+  border: 1.5px solid currentColor;
+  border-radius: 120px 10px 95px 10px/10px 95px 10px 120px;
+}
+
+/* Subtle hand-drawn wiggle on hover for interactive elements */
+@keyframes sketch-wiggle {
+
+  0%,
+  100% {
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+
+  50% {
+    border-radius: 240px 20px 210px 25px/20px 210px 25px 240px;
+  }
+}
+
+.animate-sketch-hover:hover {
+  animation: sketch-wiggle 0.5s ease-in-out infinite alternate;
+}
+
+.dotted-bg {
+  background-image: radial-gradient(circle, rgba(255, 85, 0, 0.22) 2px, transparent 2px);
+  background-size: 40px 40px;
+}
+
+.dark .dotted-bg {
+  background-image: radial-gradient(circle, rgba(255, 85, 0, 0.12) 2px, transparent 2px);
+}
+
+.mask-gradient {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* GPU Optimization */
+.will-change-card {
+  will-change: transform, opacity, filter;
+}
+
+/* Premium Card Glassmorphism & Shadow for Dark Aesthetic */
+.project-glass-card {
+  background: rgba(22, 22, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6),
+    0 0 50px -10px rgba(206, 86, 112, 0.15);
+  /* Soft rose glow matching brand color */
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.project-glass-card:hover {
+  border-color: rgba(206, 86, 112, 0.4);
+  background: rgba(26, 26, 31, 0.7);
+  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.7),
+    0 0 60px -5px rgba(206, 86, 112, 0.3);
+}
+
+/* Light mode support for the card so it stands out but fits both themes */
+.project-glass-card-light {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.15),
+    0 0 50px -10px rgba(206, 86, 112, 0.08);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.project-glass-card-light:hover {
+  border-color: rgba(206, 86, 112, 0.3);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.2),
+    0 0 60px -5px rgba(206, 86, 112, 0.18);
+}
+
+/* Outline text for giant project number in background */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.08);
+}
+
+.dark .text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.05);
+}
+
+
+
+/* Initial state for absolute card wrappers to prevent React override conflicts */
+.project-card-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.project-card-wrapper.first-card {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Signature Cursive Font */
+.font-signature {
+  font-family: 'Satisfy', cursive;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Custom styles for Bulletin Board theme */
+.ruled-paper {
+  background-color: #fcfaf6;
+  background-image: linear-gradient(rgba(206, 86, 112, 0.12) 1.5px, transparent 1.5px);
+  background-size: 100% 32px;
+  line-height: 32px;
+  padding-left: 48px;
+  position: relative;
+}
+
+.dark .ruled-paper {
+  background-color: #1a1917;
+  background-image: linear-gradient(rgba(244, 239, 230, 0.06) 1.5px, transparent 1.5px);
+}
+
+.ruled-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36px;
+  width: 1.5px;
+  background-color: rgba(239, 68, 68, 0.35);
+  /* red margin line */
+}
+
+.tape-effect {
+  background: rgba(244, 239, 230, 0.45);
+  backdrop-filter: blur(1.5px);
+  border-left: 1.5px dashed rgba(0, 0, 0, 0.08);
+  border-right: 1.5px dashed rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.03);
+}
+
+.dark .tape-effect {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.1);
+  border-right: 1.5px dashed rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
