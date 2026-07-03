@@ -459,7 +459,7 @@ export default function Skills() {
   ];
 
   return (
-    <section className="relative w-full py-16 md:py-24 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center overflow-hidden select-none">
+    <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center overflow-hidden select-none">
       
       <div className="max-w-[1100px] w-full px-6 md:px-12 z-10 relative mb-12 flex flex-col items-center">
         <span className="text-neutral-400 dark:text-neutral-600 font-light text-base mb-4 block">+</span>

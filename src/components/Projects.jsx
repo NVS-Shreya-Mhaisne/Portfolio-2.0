@@ -4,7 +4,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconMap, brandColors } from './Skills';
 
-// Helper to convert hex to RGB string
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result
@@ -280,7 +279,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
         className={`relative w-full transition-all duration-500 text-neutral-800 dark:text-[#fcfbfa] bg-transparent flex flex-col items-center select-none ${
           layoutMode === 'stack'
             ? 'h-screen overflow-hidden justify-center'
-            : 'h-auto min-h-screen pt-28 pb-16 px-4 overflow-y-auto justify-start'
+            : 'h-auto min-h-screen pt-14 sm:pt-28 pb-10 sm:pb-16 px-4 overflow-y-auto justify-start'
         }`}
       >
         {!isSection && (

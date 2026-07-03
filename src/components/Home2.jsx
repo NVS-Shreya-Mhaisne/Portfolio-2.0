@@ -141,7 +141,7 @@ export default function Home2({ activePage, setActivePage }) {
                 </svg>
               </div>
               
-              <h1 className="font-sans text-xl xs:text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[4.4rem] font-bold tracking-tight lowercase whitespace-nowrap">
+              <h1 className="font-sans text-xl xs:text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[4.4rem] font-bold tracking-tight lowercase whitespace-normal sm:whitespace-nowrap">
                 i'm shreya, a software engineer
               </h1>
               

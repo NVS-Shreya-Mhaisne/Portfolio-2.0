@@ -34,6 +34,17 @@ export default function Contact() {
   const boardRef = useRef(null);
   const containerRef = useRef(null);
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   // Aurora Ambient Mouse Coordinates
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -112,7 +123,7 @@ export default function Contact() {
     <section 
       id="connect" 
       ref={containerRef}
-      className="relative min-h-screen w-full flex flex-col justify-center items-center px-4 md:px-12 pt-28 pb-20 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 select-none bg-transparent overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center items-center px-4 md:px-12 pt-14 sm:pt-28 pb-12 sm:pb-20 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 select-none bg-transparent overflow-hidden"
     >
       {/* Ambient Cursor-Tracking Aurora Glow effect */}
       <motion.div 
@@ -139,14 +150,14 @@ export default function Contact() {
           let's build something together
         </h2>
         <p className="font-handwritten text-lg sm:text-xl text-neutral-500 dark:text-neutral-400 mt-2 text-center">
-          (everything on this board is draggable! feel free to organize it)
+          {isMobile ? "(feel free to check the info and links below!)" : "(everything on this board is draggable! feel free to organize it)"}
         </p>
       </div>
 
       {/* Draggable Bulletin Board */}
       <div 
         ref={boardRef}
-        className="max-w-6xl w-full flex flex-col lg:flex-row flex-wrap justify-center items-center lg:items-start gap-10 relative z-10 mx-auto px-4 min-h-[520px]"
+        className="max-w-6xl w-full grid grid-cols-1 gap-6 justify-items-center lg:flex lg:flex-row lg:flex-wrap lg:justify-center lg:items-start lg:gap-10 relative z-10 mx-auto px-4 min-h-[520px]"
       >
         {/* UNLOCKED STICKERS IN BOARD CORNERS */}
         <AnimatePresence>
@@ -213,15 +224,14 @@ export default function Contact() {
           )}
         </AnimatePresence>
 
-        {/* CARD 1: POST-IT CONTACT FORM */}
         <motion.div
-          drag
+          drag={!isMobile}
           dragConstraints={boardRef}
           dragElastic={0.2}
           onDrag={handleFormDrag}
-          style={{ x: formX, y: formY }}
+          style={isMobile ? {} : { x: formX, y: formY }}
           whileDrag={{ scale: 1.02, zIndex: 40 }}
-          className="w-full sm:w-[420px] bg-[#fffdf0] dark:bg-[#191916] border-2 border-[#fef08a]/80 dark:border-[#854d0e]/30 p-6 sm:p-8 rounded-2xl shadow-xl cursor-grab active:cursor-grabbing relative flex flex-col transform rotate-[-1.5deg] z-10 transition-colors duration-300"
+          className="hidden sm:flex w-full sm:w-[420px] bg-[#fffdf0] dark:bg-[#191916] border-2 border-[#fef08a]/80 dark:border-[#854d0e]/30 p-6 sm:p-8 rounded-2xl shadow-xl cursor-grab active:cursor-grabbing relative flex-col transform rotate-[-1.5deg] z-10 transition-colors duration-300"
         >
           {/* Tape Sticky decoration */}
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-28 h-7 tape-effect transform -rotate-1 z-20 pointer-events-none" />
@@ -305,7 +315,7 @@ export default function Contact() {
 
         {/* CARD 2: RULED INDEX CARD (CONTACT DETAILS) */}
         <motion.div
-          drag
+          drag={!isMobile}
           dragConstraints={boardRef}
           dragElastic={0.2}
           whileDrag={{ scale: 1.02, zIndex: 40 }}
@@ -346,11 +356,11 @@ export default function Contact() {
 
         {/* CARD 3: POLAROID PHOTO SOCIAL COLLAGE */}
         <motion.div
-          drag
+          drag={!isMobile}
           dragConstraints={boardRef}
           dragElastic={0.2}
           onDrag={handlePolaroidDrag}
-          style={{ x: polaroidX, y: polaroidY }}
+          style={isMobile ? {} : { x: polaroidX, y: polaroidY }}
           whileDrag={{ scale: 1.02, zIndex: 40 }}
           className="w-[280px] bg-white dark:bg-[#1c1c1f] border border-neutral-200/60 dark:border-neutral-800/80 p-4 pb-6 rounded-lg shadow-2xl flex flex-col gap-4 transform rotate-[-2.2deg] z-10 cursor-grab active:cursor-grabbing transition-colors duration-300 relative"
         >

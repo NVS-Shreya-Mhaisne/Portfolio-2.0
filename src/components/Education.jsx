@@ -162,7 +162,7 @@ export default function Education() {
   ];
 
   return (
-    <section className="relative w-full py-16 md:py-24 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none overflow-hidden">
+    <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none overflow-hidden">
       <div className="max-w-[1250px] w-full px-6 md:px-12 z-10 relative">
         
         <div className="w-full flex flex-col md:flex-row items-start justify-between gap-8 md:gap-16 text-left">

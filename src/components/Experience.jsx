@@ -325,7 +325,7 @@ export default function Experience({ isSection = false }) {
       id="experience"
       ref={containerRef}
       className={`relative w-full text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none ${
-        isSection ? 'py-24 md:py-32' : 'min-h-screen pt-32 md:pt-40 pb-24'
+        isSection ? 'py-10 sm:py-20 md:py-32' : 'min-h-screen pt-20 sm:pt-32 md:pt-40 pb-16 sm:pb-24'
       }`}
     >
       {/* Background soft glows */}

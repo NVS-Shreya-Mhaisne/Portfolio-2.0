@@ -17,7 +17,7 @@ A premium, interactive personal portfolio website designed with a tactile **scra
   - **Paper Airplane Success Animation**: Submitting the form initiates a flight animation across the screen followed by a handwritten confirmation.
   - **Draggable Lined Index Card**: Styled like a ruled legal pad pinned with a custom vector Pushpin.
   - **Draggable Polaroid Social Card**: Draggable card with custom tape labels linking to GitHub, LinkedIn, and Email.
-  - **Secret Drag Easter Eggs**: Dragging the form card to the top-right corner reveals a secret steaming coffee sticker (☕ *"found coffee!"*); dragging the Polaroid card to the bottom-left corner reveals a compiler bug sticker (🐛 *"found bug!"*).
+  - **Secret Drag Easter Eggs**: Dragging the form card to the top-right corner reveals a secret steaming coffee sticker (*"found coffee!"*); dragging the Polaroid card to the bottom-left corner reveals a compiler bug sticker (*"found bug!"*).
 
 ### 3. Dual-View Projects Section
 - **Stacked View**: A high-fidelity card-fanning transition sequence powered by GSAP and ScrollTrigger.
