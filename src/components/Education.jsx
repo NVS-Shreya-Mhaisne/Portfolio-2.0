@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState, useRef } from 'react';
 
-// Helper to convert hex to RGB string
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result 
@@ -17,14 +16,12 @@ function EducationCard({ education }) {
 
   const brandColor = "#ce5670";
   const rgbColor = hexToRgb(brandColor);
-
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     
-    // Max tilt angle of 10 degrees for a smooth, organic feel
     const maxTilt = 10;
     const rX = -((y - rect.height / 2) / (rect.height / 2)) * maxTilt;
     const rY = ((x - rect.width / 2) / (rect.width / 2)) * maxTilt;
@@ -41,7 +38,7 @@ function EducationCard({ education }) {
   return (
     <motion.div
       ref={cardRef}
-      className="group relative flex flex-col gap-2.5 p-6 sm:p-8 rounded-3xl border border-neutral-200/60 dark:border-white/5 bg-white/45 dark:bg-[#121214]/50 backdrop-blur-md shadow-sm transition-all duration-350 hover:bg-white/85 dark:hover:bg-[#16161a]/70 cursor-pointer overflow-hidden select-none will-change-transform h-[250px] xs:h-[275px] sm:h-[300px] justify-between text-left"
+      className="group relative flex flex-col gap-2.5 p-6 sm:p-8 rounded-3xl border border-neutral-200/60 dark:border-white/5 bg-blue-100/60 dark:bg-[#0a0a0a]/50 backdrop-blur-md shadow-sm transition-all duration-350 hover:bg-blue-100/90 dark:hover:bg-[#0a0a0a]/70 cursor-pointer overflow-hidden select-none will-change-transform h-[250px] xs:h-[275px] sm:h-[300px] justify-between text-left"
       onMouseEnter={() => setIsHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -61,7 +58,6 @@ function EducationCard({ education }) {
         perspective: 1000
       }}
     >
-      {/* 3D Glossy Light Reflection Highlight */}
       {isHovered && (
         <div 
           className="absolute inset-0 rounded-3xl pointer-events-none transition-opacity duration-300 z-10"
@@ -70,8 +66,6 @@ function EducationCard({ education }) {
           }}
         />
       )}
-
-      {/* Main Card Content */}
       <div className="flex flex-col gap-3 relative z-10" style={{ transform: "translateZ(20px)" }}>
         <span className="font-sans text-xs sm:text-sm font-bold text-[#ce5670] dark:text-[#f8a8b8] flex items-center gap-1.5 select-none">
           {education.duration}
@@ -162,7 +156,7 @@ export default function Education() {
   ];
 
   return (
-    <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none overflow-hidden">
+    <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none overflow-hidden">
       <div className="max-w-[1250px] w-full px-6 md:px-12 z-10 relative">
         
         <div className="w-full flex flex-col md:flex-row items-start justify-between gap-8 md:gap-16 text-left">

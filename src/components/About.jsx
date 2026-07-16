@@ -1,43 +1,50 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import profileImg from '../assests/profile.jpeg';
+import trekImg from '../assests/trek.jpg';
+import photoImg from '../assests/photo.jpg';
+import coffeeImg from '../assests/coffee.jpg';
+import danceImg from '../assests/dance.jpg';
 
 const placeholderPhotos = [
   {
     id: 1,
-    title: "Workspace Setup",
-    tech: "Hardware / Keyboards",
-    color: "from-purple-500/15 via-purple-500/5 to-transparent",
-    hoverColor: "group-hover:from-purple-500/30 group-hover:to-purple-500/10",
-    borderColor: "border-purple-500/20 group-hover:border-purple-500/40",
-    glowColor: "rgba(168,85,247,0.15)",
-    badge: "Hardware",
+    title: "Sahyadri Trails",
+    tech: "Hiking Maharashtra fort paths",
+    image: trekImg,
+    color: "from-emerald-500/15 via-emerald-500/5 to-transparent",
+    hoverColor: "group-hover:from-emerald-500/30 group-hover:to-emerald-500/10",
+    borderColor: "border-emerald-500/20 group-hover:border-emerald-500/40",
+    glowColor: "rgba(16,185,129,0.15)",
+    badge: "Outdoors",
     icon: (
-      <svg className="w-8 h-8 text-purple-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      <svg className="w-8 h-8 text-emerald-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 21h18M3 21l8-14 4 7 3-5 3 12" />
       </svg>
     )
   },
   {
     id: 2,
-    title: "Shutter & Lens",
-    tech: "Nature / Perspective",
-    color: "from-emerald-500/15 via-emerald-500/5 to-transparent",
-    hoverColor: "group-hover:from-emerald-500/30 group-hover:to-emerald-500/10",
-    borderColor: "border-emerald-500/20 group-hover:border-emerald-500/40",
-    glowColor: "rgba(16,185,129,0.15)",
+    title: "Captured Frames",
+    tech: "Street scenery & monsoons",
+    image: photoImg,
+    color: "from-cyan-500/15 via-cyan-500/5 to-transparent",
+    hoverColor: "group-hover:from-cyan-500/30 group-hover:to-cyan-500/10",
+    borderColor: "border-cyan-500/20 group-hover:border-cyan-500/40",
+    glowColor: "rgba(6,182,212,0.15)",
     badge: "Photography",
     icon: (
-      <svg className="w-8 h-8 text-emerald-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className="w-8 h-8 text-cyan-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     )
   },
   {
-    id: 4,
-    title: "Caffeine & Syntax",
-    tech: "Espresso & Chill",
+    id: 3,
+    title: "Caffeine & Coding",
+    tech: "Espresso & morning logic",
+    image: coffeeImg,
     color: "from-amber-500/15 via-amber-500/5 to-transparent",
     hoverColor: "group-hover:from-amber-500/30 group-hover:to-amber-500/10",
     borderColor: "border-amber-500/20 group-hover:border-amber-500/40",
@@ -51,75 +58,52 @@ const placeholderPhotos = [
     )
   },
   {
-    id: 5,
-    title: "Reading Archives",
-    tech: "Tech & Design Docs",
-    color: "from-cyan-500/15 via-cyan-500/5 to-transparent",
-    hoverColor: "group-hover:from-cyan-500/30 group-hover:to-cyan-500/10",
-    borderColor: "border-cyan-500/20 group-hover:border-cyan-500/40",
-    glowColor: "rgba(6,182,212,0.15)",
-    badge: "Learning",
+    id: 4,
+    title: "Rhythm & Dance",
+    tech: "Contemporary & classical styles",
+    image: danceImg,
+    color: "from-pink-500/15 via-pink-500/5 to-transparent",
+    hoverColor: "group-hover:from-pink-500/30 group-hover:to-pink-500/10",
+    borderColor: "border-pink-500/20 group-hover:border-pink-500/40",
+    glowColor: "rgba(244,63,94,0.15)",
+    badge: "Dance",
     icon: (
-      <svg className="w-8 h-8 text-cyan-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-      </svg>
-    )
-  },
-  {
-    id: 6,
-    title: "Generative Canvas",
-    tech: "Creative Code Art",
-    color: "from-fuchsia-500/15 via-fuchsia-500/5 to-transparent",
-    hoverColor: "group-hover:from-fuchsia-500/30 group-hover:to-fuchsia-500/10",
-    borderColor: "border-fuchsia-500/20 group-hover:border-fuchsia-500/40",
-    glowColor: "rgba(217,70,239,0.15)",
-    badge: "Creative",
-    icon: (
-      <svg className="w-8 h-8 text-fuchsia-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+      <svg className="w-8 h-8 text-pink-400 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
       </svg>
     )
   }
 ];
 
 export default function About({ setActivePage }) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 1024);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   const cardVariants = [
     {
       stacked: { rotate: -6, x: -8, y: 4, zIndex: 10 },
-      hover: { rotate: isMobile ? -10 : -18, x: isMobile ? -65 : -200, y: isMobile ? -6 : -12, zIndex: 10 }
+      hover: { rotate: -18, x: -200, y: -12, zIndex: 10 }
     },
     {
       stacked: { rotate: -2, x: -3, y: 0, zIndex: 20 },
-      hover: { rotate: isMobile ? -3 : -6, x: isMobile ? -20 : -105, y: isMobile ? -2 : -4, zIndex: 20 }
+      hover: { rotate: -6, x: -105, y: -4, zIndex: 20 }
     },
     {
       stacked: { rotate: 2, x: 3, y: -4, zIndex: 30 },
-      hover: { rotate: isMobile ? 3 : 6, x: isMobile ? 20 : -15, y: isMobile ? -2 : -4, zIndex: 30 }
+      hover: { rotate: 6, x: -15, y: -4, zIndex: 30 }
     },
     {
       stacked: { rotate: 6, x: 8, y: -8, zIndex: 40 },
-      hover: { rotate: isMobile ? 10 : 18, x: isMobile ? 65 : 80, y: isMobile ? -6 : -12, zIndex: 40 }
+      hover: { rotate: 18, x: 80, y: -12, zIndex: 40 }
     }
   ];
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-center gap-6 lg:gap-8 pt-28 pb-16 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 select-none bg-transparent overflow-y-auto">
+    <section className="relative w-full min-h-screen flex flex-col justify-center gap-6 lg:gap-8 pt-32 lg:pt-40 pb-16 text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 select-none bg-transparent overflow-y-auto">
 
       {/* Back Button */}
       <motion.button
         onClick={() => setActivePage && setActivePage('home')}
-        className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200/60 dark:border-white/10 bg-[#fcfbfa]/90 dark:bg-[#0d0d0f]/90 backdrop-blur-md text-neutral-600 dark:text-neutral-300 font-sans text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
+        className="fixed top-20 left-6 md:top-6 md:left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200/60 dark:border-white/10 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md text-neutral-600 dark:text-neutral-350 font-sans text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
         initial={{ opacity: 0, x: -16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.05 }}
@@ -152,12 +136,12 @@ export default function About({ setActivePage }) {
             transition={{ duration: 0.8, type: 'spring', bounce: 0.2 }}
           >
             {/* Polaroid Frame */}
-            <div className="bg-white dark:bg-[#1a1a1d] p-2.5 pb-10 shadow-[0_15px_35px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-neutral-100 dark:border-white/5 rounded-sm relative group hover:rotate-0 hover:scale-[1.01] transition-all duration-500">
+            <div className="bg-[#fafafa] dark:bg-[#0a0a0a] p-2.5 pb-10 shadow-[0_15px_35px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-neutral-100 dark:border-white/5 rounded-sm relative group hover:rotate-0 hover:scale-[1.01] transition-all duration-500">
               <div className="w-full aspect-[4/5] bg-neutral-100 dark:bg-neutral-900 overflow-hidden border border-neutral-200 dark:border-neutral-800">
                 <img
                   src={profileImg}
                   alt="Shreya"
-                  className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-750 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-all duration-750 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
@@ -179,7 +163,7 @@ export default function About({ setActivePage }) {
               a little about myself
             </h1>
 
-            <div className="flex flex-col gap-2.5 lg:gap-2 text-neutral-600 dark:text-neutral-300 font-sans text-xs sm:text-sm lg:text-base xl:text-lg leading-relaxed font-light mt-1 select-text">
+            <div className="flex flex-col gap-2.5 lg:gap-2 text-neutral-600 dark:text-neutral-350 font-sans text-xs sm:text-sm lg:text-base xl:text-lg leading-relaxed font-light mt-1 select-text">
               <p>
                 My journey into software development started with a curiosity for how complex systems operate under the hood. I began by coding custom web platforms, designing interactive applications, and experimenting with frontend frameworks. Over the years, I've developed a passion for writing clean, scalable code and building modern digital solutions.
               </p>
@@ -193,9 +177,11 @@ export default function About({ setActivePage }) {
             </span>
           </div>
 
-        </div>        {/* 2. OUTSIDE OF CODING: TWO COLUMN LAYOUT (Left text, right stacked fanning cards) */}
+        </div>
+
+        {/* 2. OUTSIDE OF CODING: TWO COLUMN LAYOUT (Left text, right stacked fanning cards) */}
         <motion.div 
-          className="w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 mt-14 sm:mt-20 lg:mt-28 z-10 relative"
+          className="w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 mt-14 sm:mt-20 lg:mt-10 z-10 relative"
           initial="stacked"
           whileHover="hover"
           animate="stacked"
@@ -210,18 +196,58 @@ export default function About({ setActivePage }) {
               beyond the editor
             </h2>
             <p className="text-neutral-600 dark:text-neutral-350 text-xs sm:text-sm lg:text-base leading-relaxed font-light mt-1">
-              When I close the IDE, I explore photography, tactile workspaces, custom espressos, tech/design archives, and creative generative art.
+              When I close the IDE, I love hiking Sahyadri fort trails, street photography, Dancing, and listening to lofi music.
             </p>
           </div>
 
           {/* Right Column: Stacked & Fanning Cards */}
-          <div className="flex-1 flex justify-center lg:justify-end items-center relative h-[360px] sm:h-[420px] lg:h-[460px] w-full mt-6 lg:mt-0 select-none pr-0 lg:pr-24">
+          {/* Mobile Layout: A responsive grid where all cards are fully visible without hover dependency */}
+          <div className="w-full grid grid-cols-1 xs:grid-cols-2 gap-4 mt-6 select-none lg:hidden">
+            {placeholderPhotos.slice(0, 4).map((photo) => (
+              <motion.div
+                key={photo.id}
+                className={`relative rounded-2xl border ${photo.borderColor} bg-white/60 dark:bg-[#0a0a0a]/60 backdrop-blur-md p-5 flex flex-col justify-between overflow-hidden group shadow-md min-h-[180px]`}
+                whileTap={{ scale: 0.98 }}
+              >
+                {/* Background Photo */}
+                <img 
+                  src={photo.image} 
+                  alt="" 
+                  className="absolute inset-0 w-full h-full object-cover opacity-12 pointer-events-none z-0" 
+                />
+                
+                {/* Gradient vignette for text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent z-1 pointer-events-none" />
+
+                <div className="flex items-center justify-between z-10">
+                  <div className="w-10 h-10 rounded-xl bg-black/40 border border-white/15 flex items-center justify-center backdrop-blur-sm">
+                    {photo.icon}
+                  </div>
+                  <span className="text-[9px] uppercase font-mono tracking-widest text-[#f8a8b8] font-bold">
+                    {photo.badge}
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-1.5 z-10 text-left mt-6">
+                  <h3 className="text-white text-base font-bold tracking-tight leading-tight">
+                    {photo.title}
+                  </h3>
+                  <p className="text-neutral-300 text-[11px] font-mono lowercase">
+                    {photo.tech}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Desktop Layout: Stacked & Fanning Cards */}
+          <div className="flex-1 hidden lg:flex justify-center lg:justify-end items-center relative h-[360px] sm:h-[420px] lg:h-[460px] w-full mt-6 lg:mt-0 select-none pr-0 lg:pr-24">
             <div className="relative w-[210px] h-[280px] sm:w-[240px] sm:h-[320px] lg:w-[270px] lg:h-[350px]">
               {placeholderPhotos.slice(0, 4).map((photo, index) => (
                 <motion.div
                   key={photo.id}
                   variants={cardVariants[index]}
-                  className={`absolute inset-0 rounded-2xl border ${photo.borderColor} bg-white/60 dark:bg-neutral-900/50 bg-gradient-to-br ${photo.color} ${photo.hoverColor} p-5 flex flex-col justify-between overflow-hidden group transition-colors duration-300 cursor-pointer shadow-lg`}
+                  className={`absolute inset-0 rounded-2xl border ${photo.borderColor} ${photo.hoverColor} bg-white/60 dark:bg-[#0a0a0a]/60 backdrop-blur-md p-5 flex flex-col justify-between overflow-hidden group cursor-pointer shadow-lg`}
                   style={{
                     transformOrigin: 'bottom center',
                     boxShadow: 'inset 0 0 15px rgba(255, 255, 255, 0.02)'
@@ -229,42 +255,52 @@ export default function About({ setActivePage }) {
                   whileHover={{
                     scale: 1.06,
                     zIndex: 50,
-                    y: isMobile ? -14 : -24,
+                    y: -24,
                     transition: { duration: 0.2, ease: "easeOut" }
                   }}
                   transition={{ type: "spring", stiffness: 350, damping: 26, mass: 0.5 }}
                 >
+                  {/* Background Photo */}
+                  <img 
+                    src={photo.image} 
+                    alt="" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-12 group-hover:opacity-24 transition-opacity duration-300 pointer-events-none z-0" 
+                  />
+
+                  {/* Gradient vignette for text contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent z-1 pointer-events-none" />
+
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-lg"
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-lg z-2"
                     style={{
                       background: `radial-gradient(circle at 50% 50%, ${photo.glowColor}, transparent 60%)`
                     }}
                   />
 
-                  <div className="absolute top-3.5 right-3.5 flex gap-1 items-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-black/10 dark:bg-white/10 group-hover:bg-[#ce5670]/60 dark:group-hover:bg-[#f8a8b8]/60 transition-colors duration-500" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-black/10 dark:bg-white/10 group-hover:bg-[#ce5670]/60 dark:group-hover:bg-[#f8a8b8]/60 transition-colors duration-500" />
+                  <div className="absolute top-3.5 right-3.5 flex gap-1 items-center z-10">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-[#ce5670]/60 dark:group-hover:bg-[#f8a8b8]/60 transition-colors duration-500" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-[#ce5670]/60 dark:group-hover:bg-[#f8a8b8]/60 transition-colors duration-500" />
                   </div>
 
-                  <div className="w-11 h-11 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center backdrop-blur-sm z-10 group-hover:border-[#ce5670]/30 dark:group-hover:border-[#f8a8b8]/30 group-hover:bg-black/10 dark:group-hover:bg-white/10 transition-all duration-500">
+                  <div className="w-11 h-11 rounded-xl bg-black/40 border border-white/15 flex items-center justify-center backdrop-blur-sm z-10 group-hover:border-[#ce5670]/30 dark:group-hover:border-[#f8a8b8]/30 transition-all duration-500">
                     <div className="scale-100">
                       {photo.icon}
                     </div>
                   </div>
 
                   <div className="flex flex-col gap-1.5 z-10 text-left">
-                    <span className="text-[9px] uppercase font-mono tracking-widest text-[#ce5670] dark:text-[#f8a8b8] opacity-80">
+                    <span className="text-[9px] uppercase font-mono tracking-widest text-[#f8a8b8] font-bold">
                       {photo.badge}
                     </span>
-                    <h3 className="text-neutral-800 dark:text-white text-base sm:text-lg font-bold tracking-tight group-hover:text-neutral-900 dark:group-hover:text-[#fcfbfa] transition-colors leading-tight">
+                    <h3 className="text-white text-base sm:text-lg font-bold tracking-tight leading-tight">
                       {photo.title}
                     </h3>
-                    <p className="text-[#a3a3a3] text-[11px] font-mono lowercase">
+                    <p className="text-neutral-300 text-[11px] font-mono lowercase">
                       {photo.tech}
                     </p>
                   </div>
 
-                  <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-white/5 to-transparent rounded-tl-full translate-x-4 translate-y-4 opacity-50 group-hover:opacity-80 transition-all duration-700" />
+                  <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-white/5 to-transparent rounded-tl-full translate-x-4 translate-y-4 opacity-50 group-hover:opacity-80 transition-all duration-700 z-10" />
                 </motion.div>
               ))}
             </div>

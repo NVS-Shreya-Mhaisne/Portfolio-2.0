@@ -19,7 +19,6 @@ function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const setActivePage = (page) => {
-    setLoading(true);
     setActivePageState(page);
   };
 
@@ -64,7 +63,7 @@ function App() {
         {loading && <Preloader key={activePage} onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      <div className="min-h-screen relative font-sans bg-[#fcfbfa] dark:bg-[#0d0d0f] text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300">
+      <div className="min-h-screen relative font-sans bg-[#fafafa] dark:bg-[#0a0a0a] text-neutral-800 dark:text-[#fafafa] transition-colors duration-300">
 
         {/* GLOBAL SKETCHY WIRES BACKGROUND */}
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">

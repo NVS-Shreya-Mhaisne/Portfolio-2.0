@@ -4,24 +4,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 // The counting sequence & the ms delay at which each number appears
 const STEPS = [
   { n: 10,  at: 0    },
-  { n: 20,  at: 120  },
-  { n: 40,  at: 260  },
-  { n: 60,  at: 430  },
-  { n: 70,  at: 590  },
-  { n: 80,  at: 750  },
-  { n: 85,  at: 890  },
-  { n: 89,  at: 1020 },
-  { n: 90,  at: 1110 },
-  { n: 91,  at: 1190 },
-  { n: 92,  at: 1270 },
-  { n: 97,  at: 1460 },
-  { n: 100, at: 1720 },
+  { n: 35,  at: 40   },
+  { n: 70,  at: 80   },
+  { n: 90,  at: 120  },
+  { n: 100, at: 180  },
 ];
 
 // Timings after 100 appears
-const NUM_EXIT_DELAY = 320;   // when the number starts sliding down
-const BG_EXIT_DELAY  = 620;   // when the background starts fading (after number gone)
-const DONE_DELAY     = 950;   // when to call onComplete
+const NUM_EXIT_DELAY = 60;   // when the number starts sliding down
+const BG_EXIT_DELAY  = 120;  // when the background starts fading (after number gone)
+const DONE_DELAY     = 200;  // when to call onComplete
 
 export default function Preloader({ onComplete }) {
   const [numIndex,    setNumIndex]    = useState(0);
@@ -50,7 +42,7 @@ export default function Preloader({ onComplete }) {
       {!bgExiting && (
         <motion.div
           key="preloader-bg"
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#fcfbfa] dark:bg-[#0d0d0f] overflow-hidden"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#fafafa] dark:bg-[#0a0a0a] overflow-hidden"
           exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeInOut' } }}
         >
           {/* Number: slides DOWN ~90px + fades when numExiting fires */}

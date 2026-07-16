@@ -73,12 +73,12 @@ export default function Resume({ setActivePage }) {
   };
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 select-none">
+    <section className="relative w-full min-h-screen flex flex-col items-center text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 select-none">
 
       {/* Back Button – fixed top-left */}
       <motion.button
         onClick={() => setActivePage && setActivePage('home')}
-        className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200/60 dark:border-white/10 bg-[#fcfbfa]/90 dark:bg-[#0d0d0f]/90 backdrop-blur-md text-neutral-600 dark:text-neutral-300 font-sans text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
+        className="fixed top-20 left-6 md:top-6 md:left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200/60 dark:border-white/10 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md text-neutral-600 dark:text-neutral-300 font-sans text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
         initial={{ opacity: 0, x: -16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.05 }}
@@ -119,7 +119,7 @@ export default function Resume({ setActivePage }) {
           {/* View Button */}
           <motion.button
             onClick={() => window.open(resumePDF, '_blank')}
-            className="flex items-center gap-3 border border-neutral-200 dark:border-white/10 bg-[#fcfbfa]/90 dark:bg-[#0d0d0f]/90 text-neutral-800 dark:text-neutral-200 px-6 py-3.5 rounded-full font-sans text-sm font-bold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
+            className="flex items-center gap-3 border border-neutral-200 dark:border-white/10 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 text-neutral-800 dark:text-neutral-200 px-6 py-3.5 rounded-full font-sans text-sm font-bold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}

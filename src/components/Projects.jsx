@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconMap, brandColors } from './Skills';
+import hotelBookingImg from '../assests/hotelBooking.png';
+import netflixCloneImg from '../assests/netflix-clone.png';
+import foodFrontendImg from '../assests/food-frontend.png';
 
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -136,34 +139,25 @@ const allProjects = [
     skills: ["React.js", "Node.js", "Express.js", "MongoDB", "Stripe", "Razorpay", "Tailwind CSS"],
     github: "https://github.com/NVS-Shreya-Mhaisne/FoodFrontend",
     live: "https://food-frontend-woad.vercel.app/",
-    image: "/tomato_preview.png",
+    image: foodFrontendImg,
   },
   {
     id: 2,
-    title: "Travel Memory",
-    description: "A full-stack travel diary and memory-logging application built with React, Tailwind CSS, PHP, and MongoDB. It allows users to document their journeys, pinpoint destinations on maps, upload trip photos, write personalized journals, and securely save travel diaries.",
-    skills: ["React", "TailwindCSS", "PHP", "MongoDB"],
-    github: "https://github.com/NVS-Shreya-Mhaisne/Travel-Memory",
-    live: "https://travel-memory-vert.vercel.app/login",
-    image: "/taskflow_kanban.png",
-  },
-  {
-    id: 3,
     title: "Hotel Booking Clerk Application",
     description: "A comprehensive hotel booking platform featuring a secure authentication system via Clerk, role-based access control for different user types, and a fully responsive frontend designed with reusable React components.",
     skills: ["React.js", "Clerk Auth", "Tailwind CSS", "REST API", "Responsive Design"],
     github: "https://github.com/NVS-Shreya-Mhaisne/Hotel-Booking",
     live: "https://hotel-booking-dusky-alpha.vercel.app/",
-    image: "/hotel_booking.png",
+    image: hotelBookingImg,
   },
   {
-    id: 4,
+    id: 3,
     title: "Netflix Clone",
     description: "A Netflix web application replica powered by the TMDB API to fetch, search, and categorize movies and TV shows dynamically. Features genre sliders, watch lists, and a responsive layout matching the signature streaming brand.",
     skills: ["React.js", "TMDB API", "Tailwind CSS", "Responsive Design"],
     github: "https://github.com/NVS-Shreya-Mhaisne/Netflix-Clone",
     live: "https://netflix-clone-fhdg.vercel.app",
-    image: "/git_visualizer.png",
+    image: netflixCloneImg,
   },
 ];
 
@@ -175,9 +169,21 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
   const containerRef = useRef(null);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [layoutMode, setLayoutMode] = useState('stack');
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    if (layoutMode !== 'stack') return;
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const effectiveLayoutMode = isMobile ? 'grid' : layoutMode;
+
+  useEffect(() => {
+    if (effectiveLayoutMode !== 'stack') return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -269,15 +275,15 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
     return () => {
       if (ctx) ctx.revert();
     };
-  }, [displayProjects, layoutMode]);
+  }, [displayProjects, effectiveLayoutMode]);
 
   return (
     <div className="w-full relative">
       <section
         id="projects"
         ref={containerRef}
-        className={`relative w-full transition-all duration-500 text-neutral-800 dark:text-[#fcfbfa] bg-transparent flex flex-col items-center select-none ${
-          layoutMode === 'stack'
+        className={`relative w-full transition-all duration-500 text-white flex flex-col items-center select-none ${
+          effectiveLayoutMode === 'stack'
             ? 'h-screen overflow-hidden justify-center'
             : 'h-auto min-h-screen pt-14 sm:pt-28 pb-10 sm:pb-16 px-4 overflow-y-auto justify-start'
         }`}
@@ -285,7 +291,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
         {!isSection && (
           <motion.button
             onClick={() => setActivePage && setActivePage('home')}
-            className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200/60 dark:border-white/10 bg-[#fcfbfa]/90 dark:bg-[#0d0d0f]/90 backdrop-blur-md text-neutral-600 dark:text-neutral-300 font-sans text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
+            className="fixed top-20 left-6 md:top-6 md:left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200/60 dark:border-white/10 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md text-neutral-600 dark:text-neutral-300 font-sans text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.05 }}
@@ -302,18 +308,17 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
 
           {/* Pinned Title Section */}
           <motion.div
-            className="flex items-center gap-2 text-neutral-400 font-sans text-2xl md:text-3xl font-bold tracking-wide select-none lowercase mb-4 shrink-0"
+            className="flex items-center gap-2 text-neutral-400 font-sans text-2xl md:text-3xl font-bold tracking-wide select-none mb-4 shrink-0"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-[#ce5670] font-black">+</span>
-            <span>{isSection ? 'selected works' : 'all projects'}</span>
+            <span>{isSection ? 'Selected Works' : 'All Projects'}</span>
           </motion.div>
 
           {/* Layout Switcher Toggle */}
-          {!isSection && (
+          {!isSection && !isMobile && (
             <div className="flex items-center gap-2 mb-6 self-start z-30">
               <button
                 onClick={() => setLayoutMode('grid')}
@@ -338,7 +343,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
             </div>
           )}
 
-          {layoutMode === 'stack' ? (
+          {effectiveLayoutMode === 'stack' ? (
             /* Absolute Cards Stacking Wrapper */
             <div className="w-full relative h-[50vh] sm:h-[58vh] lg:h-[64vh]">
               {displayProjects.map((project, index) => {
@@ -418,7 +423,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
                             href={project.live}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white text-neutral-950 hover:bg-[#ce5670] hover:text-white font-mono text-[10px] sm:text-sm font-bold transition-all duration-300 hover:shadow-[0_0_15px_rgba(206,86,112,0.4)] hover:-translate-y-0.5"
+                            className="flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#fafafa] text-neutral-950 hover:bg-[#ce5670] hover:text-white font-mono text-[10px] sm:text-sm font-bold transition-all duration-300 hover:shadow-[0_0_15px_rgba(206,86,112,0.4)] hover:-translate-y-0.5"
                           >
                             <span>Live Demo</span>
                             <span className="text-[10px] sm:text-xs">↗</span>
@@ -428,9 +433,9 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
 
                       {/* Right content block: Web Browser Mockup */}
                       <div className="w-full lg:w-[48%] aspect-[1.7/1] sm:aspect-[1.58/1] relative hidden sm:flex shrink-0 z-20 select-none">
-                        <div className="w-full h-full bg-[#1a1a1f] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col group select-none">
+                        <div className="w-full h-full bg-[#0a0a0a] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col group select-none">
                           {/* Browser header bar */}
-                          <div className="h-8 sm:h-9 bg-[#121215] border-b border-white/5 px-3 sm:px-4 flex items-center justify-between shrink-0">
+                          <div className="h-8 sm:h-9 bg-[#0a0a0a] border-b border-white/5 px-3 sm:px-4 flex items-center justify-between shrink-0">
                             {/* Window controls */}
                             <div className="flex items-center gap-1.5">
                               <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
@@ -439,7 +444,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
                             </div>
 
                             {/* Address bar */}
-                            <div className="w-[60%] h-5 rounded bg-[#202024]/85 text-[8px] sm:text-[10px] text-white/35 flex items-center justify-center font-mono select-none overflow-hidden text-ellipsis whitespace-nowrap px-2">
+                            <div className="w-[60%] h-5 rounded bg-[#0a0a0a]/85 text-[8px] sm:text-[10px] text-white/35 flex items-center justify-center font-mono select-none overflow-hidden text-ellipsis whitespace-nowrap px-2">
                               {project.live ? project.live.replace("https://", "") : "project.local"}
                             </div>
                             
@@ -480,7 +485,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: "spring", stiffness: 180, damping: 20, delay: index * 0.1 }}
                     whileHover={{ y: -6, scale: 1.01 }}
-                    className="bg-[#fcfaf6] dark:bg-[#151518] border border-neutral-200/80 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_8px_30px_rgba(0,0,0,0.03)] dark:shadow-none min-h-[340px] overflow-hidden group select-none"
+                    className="bg-[#fafafa] dark:bg-[#0a0a0a] border border-neutral-200/80 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_8px_30px_rgba(0,0,0,0.03)] dark:shadow-none min-h-[340px] overflow-hidden group select-none"
                   >
                     {/* Glass highlight effect on hover */}
                     <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#ce5670]/2 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0" />

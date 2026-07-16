@@ -123,7 +123,7 @@ export default function Contact() {
     <section 
       id="connect" 
       ref={containerRef}
-      className="relative min-h-screen w-full flex flex-col justify-center items-center px-4 md:px-12 pt-14 sm:pt-28 pb-12 sm:pb-20 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 select-none bg-transparent overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center items-center px-4 md:px-12 pt-14 sm:pt-28 pb-12 sm:pb-20 text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 select-none bg-transparent overflow-hidden"
     >
       {/* Ambient Cursor-Tracking Aurora Glow effect */}
       <motion.div 
@@ -141,13 +141,12 @@ export default function Contact() {
 
       {/* Title block */}
       <div className="max-w-[1100px] w-full z-10 flex flex-col items-center mb-8">
-        <span className="text-neutral-400 dark:text-neutral-600 font-light text-base mb-2 block">+</span>
         <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400 font-sans text-xs sm:text-sm font-bold tracking-widest uppercase mb-2">
           <span className="text-[#ce5670] text-sm">✦</span>
           <span>CONNECT BOARD</span>
         </div>
-        <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white lowercase text-center leading-none">
-          let's build something together
+        <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white text-center leading-none">
+          Let's build something together
         </h2>
         <p className="font-handwritten text-lg sm:text-xl text-neutral-500 dark:text-neutral-400 mt-2 text-center">
           {isMobile ? "(feel free to check the info and links below!)" : "(everything on this board is draggable! feel free to organize it)"}
@@ -165,7 +164,7 @@ export default function Contact() {
             <motion.div
               initial={{ scale: 0, opacity: 0, rotate: -20 }}
               animate={{ scale: 1, opacity: 1, rotate: 12 }}
-              className="absolute top-2 right-4 w-32 flex flex-col items-center bg-white dark:bg-[#1a1a1d] p-3 rounded-2xl shadow-xl border border-amber-200/40 dark:border-amber-900/30 z-0 pointer-events-auto select-none"
+              className="absolute top-2 right-4 w-32 flex flex-col items-center bg-[#fafafa] dark:bg-[#0a0a0a] p-3 rounded-2xl shadow-xl border border-amber-200/40 dark:border-amber-900/30 z-0 pointer-events-auto select-none"
             >
               <svg viewBox="0 0 24 24" className="w-10 h-10 text-amber-600 dark:text-amber-500 fill-none stroke-current stroke-[2.2] stroke-linecap-round stroke-linejoin-round" xmlns="http://www.w3.org/2000/svg">
                 <path d="M 6 4 Q 7 6 6 8 M 10 4 Q 11 6 10 8 M 14 4 Q 15 6 14 8" strokeWidth="1.8" />
@@ -182,7 +181,7 @@ export default function Contact() {
             <motion.div
               initial={{ scale: 0, opacity: 0, rotate: 20 }}
               animate={{ scale: 1, opacity: 1, rotate: -8 }}
-              className="absolute bottom-2 left-4 w-32 flex flex-col items-center bg-white dark:bg-[#1a1a1d] p-3 rounded-2xl shadow-xl border border-emerald-200/40 dark:border-emerald-900/30 z-0 pointer-events-auto select-none"
+              className="absolute bottom-2 left-4 w-32 flex flex-col items-center bg-[#fafafa] dark:bg-[#0a0a0a] p-3 rounded-2xl shadow-xl border border-emerald-200/40 dark:border-emerald-900/30 z-0 pointer-events-auto select-none"
             >
               <svg viewBox="0 0 24 24" className="w-10 h-10 text-emerald-600 dark:text-emerald-500 fill-none stroke-current stroke-[2.2] stroke-linecap-round stroke-linejoin-round" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="7" r="3" />
@@ -218,7 +217,7 @@ export default function Contact() {
                 <svg viewBox="0 0 24 24" className="w-16 h-16 fill-current drop-shadow-[0_10px_15px_rgba(206,86,112,0.3)]" xmlns="http://www.w3.org/2000/svg">
                   <path d="M24 0l-6 22-5-6-7 4 3-8-9-4z"/>
                 </svg>
-                <span className="font-handwritten text-sm text-[#ce5670] mt-1 bg-white/80 dark:bg-[#121214]/80 px-2 py-0.5 rounded-full border border-dashed border-[#ce5670]">Sending...</span>
+                <span className="font-handwritten text-sm text-[#ce5670] mt-1 bg-[#fafafa]/80 dark:bg-[#0a0a0a]/80 px-2 py-0.5 rounded-full border border-dashed border-[#ce5670]">Sending...</span>
               </div>
             </motion.div>
           )}
@@ -231,7 +230,7 @@ export default function Contact() {
           onDrag={handleFormDrag}
           style={isMobile ? {} : { x: formX, y: formY }}
           whileDrag={{ scale: 1.02, zIndex: 40 }}
-          className="hidden sm:flex w-full sm:w-[420px] bg-[#fffdf0] dark:bg-[#191916] border-2 border-[#fef08a]/80 dark:border-[#854d0e]/30 p-6 sm:p-8 rounded-2xl shadow-xl cursor-grab active:cursor-grabbing relative flex-col transform rotate-[-1.5deg] z-10 transition-colors duration-300"
+          className="hidden sm:flex w-full sm:w-[420px] bg-[#fafafa] dark:bg-[#0a0a0a] border-2 border-[#fef08a]/80 dark:border-[#854d0e]/30 p-6 sm:p-8 rounded-2xl shadow-xl cursor-grab active:cursor-grabbing relative flex-col transform rotate-[-1.5deg] z-10 transition-colors duration-300"
         >
           {/* Tape Sticky decoration */}
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-28 h-7 tape-effect transform -rotate-1 z-20 pointer-events-none" />
@@ -362,7 +361,7 @@ export default function Contact() {
           onDrag={handlePolaroidDrag}
           style={isMobile ? {} : { x: polaroidX, y: polaroidY }}
           whileDrag={{ scale: 1.02, zIndex: 40 }}
-          className="w-[280px] bg-white dark:bg-[#1c1c1f] border border-neutral-200/60 dark:border-neutral-800/80 p-4 pb-6 rounded-lg shadow-2xl flex flex-col gap-4 transform rotate-[-2.2deg] z-10 cursor-grab active:cursor-grabbing transition-colors duration-300 relative"
+          className="w-[280px] bg-[#fafafa] dark:bg-[#0a0a0a] border border-neutral-200/60 dark:border-neutral-800/80 p-4 pb-6 rounded-lg shadow-2xl flex flex-col gap-4 transform rotate-[-2.2deg] z-10 cursor-grab active:cursor-grabbing transition-colors duration-300 relative"
         >
           {/* Paperclip SVG */}
           <svg

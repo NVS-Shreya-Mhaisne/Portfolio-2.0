@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const springTransition = { type: "spring", stiffness: 350, damping: 28, mass: 0.8 };
+const springTransition = { duration: 0.08, ease: "easeOut" };
 
 export default function Navbar({ activePage, setActivePage }) {
   const [darkMode, setDarkMode] = useState(() => {
@@ -27,6 +27,7 @@ export default function Navbar({ activePage, setActivePage }) {
     const handleScroll = () => {
       if (window.scrollY > 40) {
         setIsScrolled(true);
+        setIsMenuOpen(false); // Close dropdown menu immediately on scroll down
       } else {
         setIsScrolled(false);
         setIsMenuOpen(false); // Auto-close menu if scroll back to top
@@ -47,7 +48,7 @@ export default function Navbar({ activePage, setActivePage }) {
         <motion.div 
           layout
           transition={springTransition}
-          className="px-3.5 py-2 rounded-full border border-neutral-200/50 dark:border-white/10 bg-[#fcfbfa]/85 dark:bg-[#0d0d0f]/85 backdrop-blur-md flex items-center shadow-lg dark:shadow-[0_15px_30px_rgba(0,0,0,0.4)] w-fit"
+          className="px-3.5 py-2 rounded-full border border-neutral-200/50 dark:border-white/10 bg-[#fafafa]/85 dark:bg-[#0a0a0a]/85 backdrop-blur-md flex items-center shadow-lg dark:shadow-[0_15px_30px_rgba(0,0,0,0.4)] w-fit"
         >
           
           {/* Brand */}
@@ -159,7 +160,7 @@ export default function Navbar({ activePage, setActivePage }) {
               animate={{ opacity: 1, y: 0, scale: 1, x: "-50%" }}
               exit={{ opacity: 0, y: -10, scale: 0.95, x: "-50%" }}
               transition={{ type: "spring", stiffness: 150, damping: 20 }}
-              className="absolute top-[120%] left-1/2 w-48 p-2 rounded-2xl border border-neutral-200/50 dark:border-white/10 bg-[#fcfbfa]/95 dark:bg-[#0d0d0f]/95 backdrop-blur-md shadow-xl flex flex-col gap-1 z-50"
+              className="absolute top-[120%] left-1/2 w-48 p-2 rounded-2xl border border-neutral-200/50 dark:border-white/10 bg-[#fafafa]/95 dark:bg-[#0a0a0a]/95 backdrop-blur-md shadow-xl flex flex-col gap-1 z-50"
             >
               <span 
                 className="px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-xl cursor-pointer text-xs sm:text-sm font-bold text-neutral-600 dark:text-neutral-300 transition-colors"
@@ -236,7 +237,7 @@ export default function Navbar({ activePage, setActivePage }) {
         {/* Theme Toggle Button */}
         <button
           onClick={() => setDarkMode(!darkMode)}
-          className="w-9 h-9 rounded-full border border-neutral-200/50 dark:border-white/10 bg-[#fcfbfa]/85 dark:bg-[#0d0d0f]/85 hover:bg-neutral-50 dark:hover:bg-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-300 transition-colors cursor-pointer shadow-sm"
+          className="w-9 h-9 rounded-full border border-neutral-200/50 dark:border-white/10 bg-[#fafafa]/85 dark:bg-[#0a0a0a]/85 hover:bg-neutral-50 dark:hover:bg-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-300 transition-colors cursor-pointer shadow-sm"
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
         >
           <div className="relative w-4 h-4 flex items-center justify-center">
@@ -257,7 +258,7 @@ export default function Navbar({ activePage, setActivePage }) {
         {/* Connect Button */}
         <button
           onClick={() => setActivePage && setActivePage('connect')}
-          className="px-4.5 py-2 rounded-full border border-neutral-200/50 dark:border-white/10 bg-[#fcfbfa]/85 dark:bg-[#0d0d0f]/85 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-white font-sans text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+          className="px-4.5 py-2 rounded-full border border-neutral-200/50 dark:border-white/10 bg-[#fafafa]/85 dark:bg-[#0a0a0a]/85 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-white font-sans text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
         >
           Connect <span className="text-xs">↗</span>
         </button>

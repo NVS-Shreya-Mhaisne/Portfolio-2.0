@@ -248,7 +248,7 @@ function SkillCard({ skill }) {
     <div className="relative overflow-visible select-none">
       <motion.div
         ref={cardRef}
-        className="relative px-6 py-4 rounded-2xl border border-neutral-200/50 dark:border-white/5 bg-[#fcfbfa]/80 dark:bg-[#121214]/85 backdrop-blur-md shadow-sm dark:shadow-[0_8px_20px_rgba(0,0,0,0.25)] flex items-center gap-3 cursor-pointer overflow-visible will-change-transform z-10"
+        className="relative px-6 py-4 rounded-2xl border border-neutral-200/50 dark:border-white/5 bg-[#fafafa]/80 dark:bg-[#0a0a0a]/85 backdrop-blur-md shadow-sm dark:shadow-[0_8px_20px_rgba(0,0,0,0.25)] flex items-center gap-3 cursor-pointer overflow-visible will-change-transform z-10"
         onMouseEnter={() => setIsHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -319,7 +319,7 @@ function SkillCard({ skill }) {
         
         {/* Elevated Name */}
         <span 
-          className="font-sans text-sm sm:text-base font-semibold tracking-wide text-neutral-800 dark:text-[#fcfbfa]"
+          className="font-sans text-sm sm:text-base font-semibold tracking-wide text-neutral-800 dark:text-[#fafafa]"
           style={{ transformZ: 8 }}
         >
           {skill.name}
@@ -459,16 +459,15 @@ export default function Skills() {
   ];
 
   return (
-    <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center overflow-hidden select-none">
+    <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 bg-transparent flex flex-col items-center overflow-hidden select-none">
       
       <div className="max-w-[1100px] w-full px-6 md:px-12 z-10 relative mb-12 flex flex-col items-center">
-        <span className="text-neutral-400 dark:text-neutral-600 font-light text-base mb-4 block">+</span>
         <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400 font-sans text-xs sm:text-sm font-bold tracking-widest uppercase mb-4">
           <span className="text-purple-500 text-sm">✦</span>
           <span>SKILLS</span>
         </div>
-        <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white lowercase mb-4 text-center">
-          toolkit & capabilities
+        <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white mb-4 text-center">
+          Toolkit & capabilities
         </h2>
       </div>
 

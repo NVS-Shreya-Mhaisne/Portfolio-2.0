@@ -43,7 +43,7 @@ function ExperienceSkillBadge({ skill }) {
   return (
     <motion.span 
       ref={badgeRef}
-      className="relative px-3 py-1 rounded-full text-xs font-semibold bg-[#f5f5f4] dark:bg-neutral-800/60 text-neutral-600 dark:text-neutral-300 border border-neutral-200/40 dark:border-white/5 select-none flex items-center gap-1.5 cursor-pointer overflow-visible will-change-transform"
+      className="relative px-3 py-1 rounded-full text-xs font-semibold bg-[#fafafa] dark:bg-neutral-800/60 text-neutral-600 dark:text-neutral-300 border border-neutral-200/40 dark:border-white/5 select-none flex items-center gap-1.5 cursor-pointer overflow-visible will-change-transform"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={handleClick}
@@ -150,9 +150,9 @@ const CompanyLogo = ({ company }) => {
   const letter = company.charAt(0).toUpperCase();
   
   return (
-    <div className="w-12 h-12 flex items-center justify-center shrink-0 border border-dashed border-neutral-300 dark:border-neutral-700 p-[3px] rounded-lg bg-[#fcfbfa] dark:bg-[#121214] select-none">
+    <div className="w-12 h-12 flex items-center justify-center shrink-0 border border-dashed border-neutral-300 dark:border-neutral-700 p-[3px] rounded-lg bg-[#fafafa] dark:bg-[#0a0a0a] select-none">
       <div className={`w-full h-full rounded bg-gradient-to-br ${gradient} p-[1.5px] flex items-center justify-center`}>
-        <div className="w-full h-full bg-[#111215] rounded-[3px] flex items-center justify-center">
+        <div className="w-full h-full bg-[#0a0a0a] rounded-[3px] flex items-center justify-center">
           <span className="font-sans font-extrabold text-white text-lg tracking-tight">
             {letter}
           </span>
@@ -182,15 +182,23 @@ const renderPointText = (text) => {
   });
 };
 
-const ExperienceCard = ({ exp }) => (
-  <div className={`w-full min-h-[350px] sm:min-h-[440px] p-8 sm:p-12 rounded-3xl border border-neutral-200/70 dark:border-white/5 bg-white/95 dark:bg-[#121214]/95 shadow-[0_15px_35px_rgba(0,0,0,0.03)] dark:shadow-[0_20px_45px_rgba(0,0,0,0.35)] backdrop-blur-md text-left flex flex-col justify-between transition-all duration-500 ${
-    exp.id === 1
-      ? 'hover:shadow-[0_20px_50px_rgba(16,185,129,0.08)] hover:border-emerald-500/25 dark:hover:border-emerald-500/20'
-      : 'hover:shadow-[0_20px_50px_rgba(96,165,250,0.08)] hover:border-blue-400/25 dark:hover:border-blue-400/20'
+const ExperienceCard = ({ exp, isMobileCard = false }) => (
+  <div className={`w-full rounded-3xl border border-neutral-200/70 dark:border-white/5 bg-[#fafafa]/95 dark:bg-[#0a0a0a]/95 shadow-[0_15px_35px_rgba(0,0,0,0.03)] dark:shadow-[0_20px_45px_rgba(0,0,0,0.35)] backdrop-blur-md text-left flex flex-col justify-between transition-all duration-500 ${
+    isMobileCard 
+      ? 'p-5 xs:p-6 min-h-0' 
+      : 'p-8 sm:p-12 min-h-[350px] sm:min-h-[440px]'
+  } ${
+    !isMobileCard
+      ? exp.id === 1
+        ? 'hover:shadow-[0_20px_50px_rgba(16,185,129,0.08)] hover:border-emerald-500/25 dark:hover:border-emerald-500/20'
+        : 'hover:shadow-[0_20px_50px_rgba(96,165,250,0.08)] hover:border-blue-400/25 dark:hover:border-blue-400/20'
+      : ''
   }`}>
     <div className="flex flex-col flex-1">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-neutral-100 dark:border-white/5 pb-6">
+      <div className={`flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-neutral-100 dark:border-white/5 ${
+        isMobileCard ? 'pb-4' : 'pb-6'
+      }`}>
         <div className="flex items-center gap-4">
           <CompanyLogo company={exp.company} />
           <div>
@@ -224,7 +232,9 @@ const ExperienceCard = ({ exp }) => (
       </div>
 
       {/* Bullet Points */}
-      <ul className="list-disc pl-5 mt-6 sm:mt-8 space-y-2 sm:space-y-3 text-neutral-600 dark:text-neutral-300 text-xs sm:text-base font-normal leading-relaxed select-text flex-1">
+      <ul className={`list-disc pl-5 space-y-2 sm:space-y-3 text-neutral-600 dark:text-neutral-300 text-xs xs:text-sm sm:text-base font-normal leading-relaxed select-text flex-1 ${
+        isMobileCard ? 'mt-4' : 'mt-6 sm:mt-8'
+      }`}>
         {exp.points.map((point, idx) => (
           <li key={idx} className="marker:text-neutral-300 dark:marker:text-neutral-700 pl-1">
             {renderPointText(point)}
@@ -250,7 +260,7 @@ function PulsingRadarNode({ themeColor }) {
     <div className="relative flex items-center justify-center w-8 h-8 pointer-events-none select-none">
       {/* Central Solid Dot */}
       <div 
-        className="w-3.5 h-3.5 rounded-full border-2 border-[#fcfbfa] dark:border-[#0d0d0f] shadow-md z-10" 
+        className="w-3.5 h-3.5 rounded-full border-2 border-[#fafafa] dark:border-[#0a0a0a] shadow-md z-10" 
         style={{ backgroundColor: themeColor }}
       />
       {/* Outer Pulse Rings */}
@@ -324,7 +334,7 @@ export default function Experience({ isSection = false }) {
     <section
       id="experience"
       ref={containerRef}
-      className={`relative w-full text-neutral-800 dark:text-[#fcfbfa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none ${
+      className={`relative w-full text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none ${
         isSection ? 'py-10 sm:py-20 md:py-32' : 'min-h-screen pt-20 sm:pt-32 md:pt-40 pb-16 sm:pb-24'
       }`}
     >
@@ -338,15 +348,13 @@ export default function Experience({ isSection = false }) {
 
         {/* Centered Header Section */}
         <div className="flex flex-col items-center text-center mb-12 md:mb-16 w-full">
-          <span className="text-neutral-400 dark:text-neutral-600 font-light text-base mb-4 block select-none">+</span>
-
           <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400 font-sans text-xs sm:text-sm font-bold tracking-widest uppercase mb-4">
             <span className="text-blue-500 text-sm select-none">✦</span>
             <span>EXPERIENCE</span>
           </div>
 
-          <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white lowercase mb-5 leading-none">
-            the journey so far
+          <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white mb-5 leading-none">
+            The journey so far
           </h2>
 
           <p className="font-sans text-sm sm:text-base md:text-lg text-neutral-500 dark:text-neutral-450 max-w-2xl leading-relaxed font-light">
@@ -358,37 +366,39 @@ export default function Experience({ isSection = false }) {
         <div ref={gridRef} className="w-full relative mt-6">
           
           {/* Responsive Self-Drawing SVG Timeline Path */}
-          <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible">
-            <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="timeline-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#10b981" />
-                  <stop offset="100%" stopColor="#60a5fa" />
-                </linearGradient>
-              </defs>
-              
-              {/* Background Faint Dashed Path */}
-              <path
-                d={isMobile ? verticalMobilePath : sCurvePath}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeDasharray="4 6"
-                className="text-neutral-300/45 dark:text-neutral-800/40"
-              />
+          {!isMobile && (
+            <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible">
+              <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="timeline-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#10b981" />
+                    <stop offset="100%" stopColor="#60a5fa" />
+                  </linearGradient>
+                </defs>
+                
+                {/* Background Faint Dashed Path */}
+                <path
+                  d={sCurvePath}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeDasharray="4 6"
+                  className="text-neutral-300/45 dark:text-neutral-800/40"
+                />
 
-              {/* Glowing Interactive Scroll-Drawing Path */}
-              <motion.path
-                d={isMobile ? verticalMobilePath : sCurvePath}
-                fill="none"
-                stroke="url(#timeline-gradient)"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                className="drop-shadow-[0_0_8px_rgba(96,165,250,0.4)]"
-                style={{ pathLength: pathProgress }}
-              />
-            </svg>
-          </div>
+                {/* Glowing Interactive Scroll-Drawing Path */}
+                <motion.path
+                  d={sCurvePath}
+                  fill="none"
+                  stroke="url(#timeline-gradient)"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  className="drop-shadow-[0_0_8px_rgba(96,165,250,0.4)]"
+                  style={{ pathLength: pathProgress }}
+                />
+              </svg>
+            </div>
+          )}
 
           {/* Desktop Layout: Side-by-side cards with S-curve connection */}
           <div className="hidden md:grid grid-cols-2 gap-8 lg:gap-12 w-full relative z-10 items-start">
@@ -469,39 +479,19 @@ export default function Experience({ isSection = false }) {
             </motion.div>
           </div>
 
-          {/* Stacked Mobile Layout with Vertical Line */}
-          <div className="flex flex-col gap-10 w-full md:hidden relative z-10 pl-10">
-            {/* Pulsing radar dots placed inline left for mobile timeline */}
-            {experiences.map((exp, index) => (
+          {/* Stacked Mobile Layout */}
+          <div className="flex flex-col gap-6 w-full md:hidden relative z-10">
+            {experiences.map((exp) => (
               <motion.div 
                 key={exp.id} 
                 className="w-full origin-center relative"
-                initial={{ opacity: 0, y: 30, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ type: "spring", stiffness: 100, damping: 15 }}
+                whileTap={{ scale: 0.99 }}
               >
-                {/* Mobile Radar Node aligned on left timeline path */}
-                <div className="absolute -left-14 top-12 z-20">
-                  <PulsingRadarNode themeColor={exp.id === 1 ? "#10b981" : "#60a5fa"} />
-                </div>
-
-                <motion.div
-                  animate={index === 0 ? {
-                    y: [0, -4, 0],
-                    rotate: [0.3, 0.8, 0.3]
-                  } : {
-                    y: [0, 4, 0],
-                    rotate: [-0.3, -0.8, -0.3]
-                  }}
-                  transition={{
-                    y: { repeat: Infinity, duration: index === 0 ? 6 : 6.5, ease: "easeInOut" },
-                    rotate: { repeat: Infinity, duration: index === 0 ? 6 : 6.5, ease: "easeInOut" }
-                  }}
-                  whileTap={{ scale: 0.99 }}
-                >
-                  <ExperienceCard exp={exp} />
-                </motion.div>
+                <ExperienceCard exp={exp} isMobileCard={true} />
               </motion.div>
             ))}
           </div>
