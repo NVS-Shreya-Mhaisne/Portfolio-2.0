@@ -132,17 +132,6 @@ function EducationCard({ education }) {
 export default function Education() {
   const educationList = [
     {
-      duration: "2025 - 2027",
-      institution: "Modern College of Arts, Science and Commerce",
-      degree: "M.Sc. in Computer Applications",
-      location: "Pune, India",
-      shortName: "M.Sc. Computer Applications",
-      status: "ACTIVE",
-      gpa: "Pursuing",
-      focus: "AI & Full-Stack",
-      courses: ["AI", "Advanced DBMS", "Java EE", "Web Tech"]
-    },
-    {
       duration: "2022 - 2025",
       institution: "Modern College of Arts, Science and Commerce",
       degree: "B.Sc. in Computer Science",
@@ -152,6 +141,17 @@ export default function Education() {
       gpa: "8.0 CGPA",
       focus: "CS, DSA & Frontend",
       courses: ["OOPs & C++", "Data Structures", "Database Systems", "Software Eng."]
+    },
+    {
+      duration: "2020 - 2022",
+      institution: "Mahalsakant College",
+      degree: "HSC (12th Grade) • PCMB",
+      location: "Akurdi, Pune, India",
+      shortName: "12th Grade (HSC)",
+      status: "COMPLETED",
+      gpa: "62%",
+      focus: "Physics, Chemistry, Maths, Biology",
+      courses: ["Physics", "Chemistry", "Mathematics", "Biology"]
     }
   ];
 
