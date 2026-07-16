@@ -199,9 +199,6 @@ export default function About({ setActivePage }) {
               When I close the IDE, I love hiking Sahyadri fort trails, street photography, Dancing, and listening to lofi music.
             </p>
           </div>
-
-          {/* Right Column: Stacked & Fanning Cards */}
-          {/* Mobile Layout: A responsive grid where all cards are fully visible without hover dependency */}
           <div className="w-full grid grid-cols-1 xs:grid-cols-2 gap-4 mt-6 select-none lg:hidden">
             {placeholderPhotos.slice(0, 4).map((photo) => (
               <motion.div
@@ -209,14 +206,12 @@ export default function About({ setActivePage }) {
                 className={`relative rounded-2xl border ${photo.borderColor} bg-white/60 dark:bg-[#0a0a0a]/60 backdrop-blur-md p-5 flex flex-col justify-between overflow-hidden group shadow-md min-h-[180px]`}
                 whileTap={{ scale: 0.98 }}
               >
-                {/* Background Photo */}
                 <img 
                   src={photo.image} 
                   alt="" 
                   className="absolute inset-0 w-full h-full object-cover opacity-12 pointer-events-none z-0" 
                 />
                 
-                {/* Gradient vignette for text contrast */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent z-1 pointer-events-none" />
 
                 <div className="flex items-center justify-between z-10">
