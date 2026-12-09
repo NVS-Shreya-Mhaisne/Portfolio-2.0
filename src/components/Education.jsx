@@ -12,6 +12,7 @@ function EducationCard({ education }) {
   const cardRef = useRef(null);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const brandColor = "#ce5670";
@@ -38,7 +39,8 @@ function EducationCard({ education }) {
   return (
     <motion.div
       ref={cardRef}
-      className="group relative flex flex-col gap-2.5 p-6 sm:p-8 rounded-3xl border border-neutral-200/60 dark:border-white/5 bg-blue-100/60 dark:bg-[#0a0a0a]/50 backdrop-blur-md shadow-sm transition-all duration-350 hover:bg-blue-100/90 dark:hover:bg-[#0a0a0a]/70 cursor-pointer overflow-hidden select-none will-change-transform h-[250px] xs:h-[275px] sm:h-[300px] justify-between text-left"
+      className="group relative flex flex-col gap-2.5 p-5 sm:p-8 rounded-3xl border border-neutral-200/60 dark:border-white/5 bg-blue-100/60 dark:bg-[#0a0a0a]/50 backdrop-blur-md shadow-sm transition-all duration-350 hover:bg-blue-100/90 dark:hover:bg-[#0a0a0a]/70 cursor-pointer overflow-hidden select-none will-change-transform min-h-[220px] sm:h-[300px] justify-between text-left"
+      onClick={() => setIsOpen((prev) => !prev)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -80,7 +82,27 @@ function EducationCard({ education }) {
         </p>
       </div>
 
-      <div className="flex items-center justify-between border-t border-neutral-100 dark:border-white/5 pt-4 z-10 select-none" style={{ transform: "translateZ(10px)" }}>
+      {/* Mobile Inline Details (always visible, no tap needed) */}
+      <div className="sm:hidden flex flex-col gap-2.5 border-t border-neutral-200/60 dark:border-white/10 pt-3 mt-1 z-10 text-left">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-sans text-xs font-extrabold text-[#ce5670] dark:text-[#f8a8b8]">
+            {education.gpa}
+          </span>
+          <span className="font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-300 truncate">
+            {education.focus}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {education.courses.map((course, idx) => (
+            <span key={idx} className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/60 dark:bg-white/5 border border-neutral-200/60 dark:border-white/10 text-neutral-700 dark:text-neutral-300">
+              {course}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop Footer Prompt */}
+      <div className="hidden sm:flex items-center justify-between border-t border-neutral-100 dark:border-white/5 pt-4 z-10 select-none" style={{ transform: "translateZ(10px)" }}>
         <span className="font-sans text-[10px] uppercase tracking-widest text-neutral-400 dark:text-neutral-500 font-semibold">
           Hover for stats
         </span>
@@ -89,9 +111,9 @@ function EducationCard({ education }) {
         </span>
       </div>
 
-      {/* Premium Detailed Sci-fi Overlay (revealed on hover) */}
+      {/* Desktop Detailed Overlay (revealed on hover) */}
       <div 
-        className="absolute inset-0 bg-neutral-950/98 dark:bg-neutral-950/98 text-white p-6 sm:p-8 flex flex-col justify-start gap-3 z-25 opacity-0 group-hover:opacity-100 transition-all duration-350 pointer-events-none select-none flex-1"
+        className="hidden sm:flex absolute inset-0 bg-neutral-950/98 dark:bg-neutral-950/98 text-white p-8 flex-col justify-start gap-3 z-25 opacity-0 group-hover:opacity-100 transition-all duration-350 pointer-events-none select-none flex-1"
         style={{ transform: "translateZ(25px)" }}
       >
         {/* Academic Details Header */}
@@ -132,6 +154,17 @@ function EducationCard({ education }) {
 export default function Education() {
   const educationList = [
     {
+      duration: "2025 - 2027",
+      institution: "Modern College of Arts, Science and Commerce",
+      degree: "Master of Science in Computer Application",
+      location: "Pune, India",
+      shortName: "M.Sc. Computer Application",
+      status: "PURSUING",
+      gpa: "7.0 CGPA",
+      focus: "Full Stack, Cloud & AI",
+      courses: ["Advanced Java", "Web Technologies", "Cloud Computing", "System Design"]
+    },
+    {
       duration: "2022 - 2025",
       institution: "Modern College of Arts, Science and Commerce",
       degree: "B.Sc. in Computer Science",
@@ -157,18 +190,18 @@ export default function Education() {
 
   return (
     <section className="relative w-full py-8 sm:py-16 md:py-24 text-neutral-800 dark:text-[#fafafa] transition-colors duration-300 bg-transparent flex flex-col items-center select-none overflow-hidden">
-      <div className="max-w-[1250px] w-full px-6 md:px-12 z-10 relative">
+      <div className="max-w-[1400px] w-full px-4 md:px-8 z-10 relative">
         
-        <div className="w-full flex flex-col md:flex-row items-start justify-between gap-8 md:gap-16 text-left">
+        <div className="w-full flex flex-col md:flex-row items-start justify-between gap-8 md:gap-10 text-left">
           {/* Left Title Column */}
-          <div className="w-full md:w-[28%] shrink-0">
+          <div className="w-full md:w-[22%] shrink-0">
             <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white leading-none">
               Education
             </h2>
           </div>
 
           {/* Right Content Column */}
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 w-full mt-2 md:mt-4">
+          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 w-full mt-2 md:mt-4">
             {educationList.map((education, idx) => (
               <EducationCard key={idx} education={education} />
             ))}

@@ -414,9 +414,9 @@ export default function Home2({ activePage, setActivePage }) {
         </motion.div>
 
       </section>
-      <Education />
-      <Skills />
       <Experience isSection={true} />
+      <Skills />
+      <Education />
       <Projects limit={2} isSection={true} setActivePage={setActivePage} />
       <div className="w-full flex justify-center pb-16 -mt-12 sm:-mt-20 z-10 relative">
         <button

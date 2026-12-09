@@ -134,9 +134,9 @@ const itemVariants = {
 const allProjects = [
   {
     id: 1,
-    title: "Tomato - Food Delivery App",
-    description: "A full-stack MERN food delivery application featuring secure Stripe and Razorpay transactions, a comprehensive REST API for order management and backend operations, role-based access control, and a fully responsive UI.",
-    skills: ["React.js", "Node.js", "Express.js", "MongoDB", "Stripe", "Razorpay", "Tailwind CSS"],
+    title: "Cravely - Delivery AI App",
+    description: "An AI-powered full-stack MERN food delivery platform featuring an intelligent Gemini API chatbot for natural-language ordering, personalized dish recommendations, real-time order tracking, and secure Stripe and Razorpay payments.",
+    skills: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Stripe", "Razorpay", "Tailwind CSS"],
     github: "https://github.com/NVS-Shreya-Mhaisne/FoodFrontend",
     live: "https://food-frontend-woad.vercel.app/",
     image: foodFrontendImg,
@@ -180,7 +180,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const effectiveLayoutMode = isMobile ? 'grid' : layoutMode;
+  const effectiveLayoutMode = layoutMode;
 
   useEffect(() => {
     if (effectiveLayoutMode !== 'stack') return;
@@ -203,8 +203,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
         if (cardInner) {
           gsap.set(cardInner, {
             scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)'
+            opacity: 1
           });
         }
       });
@@ -216,7 +215,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
           start: 'top top',
           end: () => `+=${window.innerHeight * displayProjects.length}`,
           pin: true,
-          scrub: true,
+          scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -225,7 +224,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
               Math.floor(progress * displayProjects.length),
               displayProjects.length - 1
             );
-            setActiveCardIndex(index);
+            setActiveCardIndex((prev) => (prev !== index ? index : prev));
           }
         }
       });
@@ -240,18 +239,17 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
 
           // Card Fanning Animation
           tl.to(prevCardWrapper + ' .project-card', {
-            scale: 0.9,
-            opacity: 0.45,
-            filter: 'blur(2.5px)',
+            scale: 0.92,
+            opacity: 0.4,
             duration: 1,
-            ease: 'power2.inOut'
+            ease: 'power1.inOut'
           }, labelName);
 
           tl.to(currentCardWrapper, {
             y: '0%',
             opacity: 1,
-            duration: 1.2,
-            ease: 'power2.inOut'
+            duration: 1,
+            ease: 'power1.inOut'
           }, labelName);
 
           tl.to(currentCardWrapper, {
@@ -269,7 +267,9 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
       });
 
       ScrollTrigger.refresh();
+      const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 800);
 
+      return () => clearTimeout(refreshTimer);
     }, containerRef);
 
     return () => {
@@ -285,7 +285,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
         className={`relative w-full transition-all duration-500 text-white flex flex-col items-center select-none ${
           effectiveLayoutMode === 'stack'
             ? 'h-screen overflow-hidden justify-center'
-            : 'h-auto min-h-screen pt-14 sm:pt-28 pb-10 sm:pb-16 px-4 overflow-y-auto justify-start'
+            : `h-auto min-h-screen ${!isSection ? 'pt-32' : 'pt-14'} sm:pt-28 pb-10 sm:pb-16 px-4 overflow-y-auto justify-start`
         }`}
       >
         {!isSection && (
@@ -318,7 +318,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
           </motion.div>
 
           {/* Layout Switcher Toggle */}
-          {!isSection && !isMobile && (
+          {!isSection && (
             <div className="flex items-center gap-2 mb-6 self-start z-30">
               <button
                 onClick={() => setLayoutMode('grid')}
@@ -432,7 +432,7 @@ export default function Projects({ limit, isSection = false, setActivePage }) {
                       </div>
 
                       {/* Right content block: Web Browser Mockup */}
-                      <div className="w-full lg:w-[48%] aspect-[1.7/1] sm:aspect-[1.58/1] relative hidden sm:flex shrink-0 z-20 select-none">
+                      <div className="w-full lg:w-[48%] aspect-[1.7/1] sm:aspect-[1.58/1] relative flex shrink-0 z-20 select-none">
                         <div className="w-full h-full bg-[#0a0a0a] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col group select-none">
                           {/* Browser header bar */}
                           <div className="h-8 sm:h-9 bg-[#0a0a0a] border-b border-white/5 px-3 sm:px-4 flex items-center justify-between shrink-0">

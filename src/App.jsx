@@ -60,7 +60,7 @@ function App() {
 
       {/* Preloader — sits above everything, unmounts itself after counting */}
       <AnimatePresence>
-        {loading && <Preloader key={activePage} onComplete={() => setLoading(false)} />}
+        {loading && <Preloader key="preloader" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
       <div className="min-h-screen relative font-sans bg-[#fafafa] dark:bg-[#0a0a0a] text-neutral-800 dark:text-[#fafafa] transition-colors duration-300">
@@ -100,41 +100,53 @@ function App() {
           </svg>
         </div>
 
-        <header className="w-full pt-4 z-40 fixed top-0 left-0 pointer-events-none">
+        <motion.header
+          className="w-full pt-4 z-40 fixed top-0 left-0 pointer-events-none"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: loading ? 0 : 1, y: loading ? -10 : 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
           <Navbar activePage={activePage} setActivePage={setActivePage} />
-        </header>
-        <main className="relative overflow-x-hidden w-full z-10">
-          <AnimatePresence mode="wait">
-            {activePage === 'home' && (
-              <motion.div key="home" {...pageTransition}>
-                <Home2 activePage={activePage} setActivePage={setActivePage} />
-              </motion.div>
-            )}
-            {activePage === 'about' && (
-              <motion.div key="about" {...pageTransition}>
-                <About setActivePage={setActivePage} />
-              </motion.div>
-            )}
-            {activePage === 'projects' && (
-              <motion.div key="projects" {...pageTransition}>
-                <Projects setActivePage={setActivePage} />
-              </motion.div>
-            )}
-            {activePage === 'resume' && (
-              <motion.div key="resume" {...pageTransition}>
-                <Resume setActivePage={setActivePage} />
-              </motion.div>
-            )}
-            {activePage === 'connect' && (
-              <motion.div key="connect" {...pageTransition}>
-                <Contact activePage={activePage} setActivePage={setActivePage} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </main>
+        </motion.header>
+        {!loading && (
+          <motion.main
+            className="relative overflow-x-hidden w-full z-10"
+            initial={{ opacity: 0, scale: 0.97, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <AnimatePresence mode="wait">
+              {activePage === 'home' && (
+                <motion.div key="home" {...pageTransition}>
+                  <Home2 activePage={activePage} setActivePage={setActivePage} />
+                </motion.div>
+              )}
+              {activePage === 'about' && (
+                <motion.div key="about" {...pageTransition}>
+                  <About setActivePage={setActivePage} />
+                </motion.div>
+              )}
+              {activePage === 'projects' && (
+                <motion.div key="projects" {...pageTransition}>
+                  <Projects setActivePage={setActivePage} />
+                </motion.div>
+              )}
+              {activePage === 'resume' && (
+                <motion.div key="resume" {...pageTransition}>
+                  <Resume setActivePage={setActivePage} />
+                </motion.div>
+              )}
+              {activePage === 'connect' && (
+                <motion.div key="connect" {...pageTransition}>
+                  <Contact activePage={activePage} setActivePage={setActivePage} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.main>
+        )}
       </div>
     </>
-  );
+  )
 }
 
 export default App;

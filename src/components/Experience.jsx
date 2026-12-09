@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
 import { iconMap, brandColors } from './Skills';
 import { useRef, useState, useEffect } from 'react';
 
@@ -105,47 +105,65 @@ const experiences = [
   {
     id: 1,
     company: "Novius Technologies India Pvt Ltd",
-    role: "Full Stack Developer",
+    role: "Software Engineer",
     duration: "Dec '25 - Present",
     location: "Pune, India",
     dotColor: "bg-emerald-500",
     colorTheme: "#10b981",
     points: [
-      "Develop and engineer robust applications using **React.js, Node.js, Express.js, and SQL**.",
-      "Work on **real-world production systems**, taking features from concept to deployment.",
-      "Design and implement **efficient backend APIs and Stored Procedures (SPs)** for database operations.",
-      "Create interactive data visualizations and **dynamic graphs** for analytical insights.",
-      "Integrate real-time communications and events using **Socket.io**."
+      "Engineer and ship **end-to-end production features** using **React.js, Node.js, Express.js, and SQL**.",
+      "Design and optimize **RESTful APIs and SQL Stored Procedures (SPs)** to streamline complex database queries.",
+      "Build interactive **real-time analytical dashboards and dynamic graphs** with **Plotly** and **Three.js**.",
+      "Implement low-latency **live updates and event-driven workflows** using **Socket.io**."
     ],
-    skills: ["React.js", "Node.js", "Express.js", "SQL", "Plotly", "Three.js", "Socket.io"]
+    skills: ["React.js", "Node.js", "Express.js", "SQL", "Firebase", "Plotly", "Three.js", "Socket.io"]
   },
   {
     id: 2,
-    company: "Teconsy",
-    role: "Software Developer Intern",
-    duration: "Aug '25 - Oct '25",
+    company: "Brainchain MPI People Ltd",
+    role: "Junior Developer",
+    duration: "Feb '25 - Oct '25",
+    location: "Pune, India",
+    dotColor: "bg-violet-500",
+    colorTheme: "#8b5cf6",
+    points: [
+      "Developed **reusable React.js UI modules** and responsive layouts for client-facing web applications.",
+      "Integrated **Node.js / Express.js REST APIs** with structured error handling and state management.",
+      "Resolved production bugs and **optimized frontend rendering** to improve page responsiveness.",
+      "Collaborated in **agile sprints and peer code reviews** to maintain clean, modular codebases."
+    ],
+    skills: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "MongoDB", "Git", "GitHub"]
+  },
+  {
+    id: 3,
+    company: "Techonsy",
+    role: "Software Intern",
+    duration: "Oct '24 - Dec '24",
     location: "Pune, India",
     dotColor: "bg-blue-450",
     colorTheme: "#60a5fa",
     points: [
-      "Worked as a **Software Developer Intern** using **React.js, Node.js, and Express.js**.",
-      "Designed and built responsive **frontend interfaces and user components**.",
-      "Collaborated actively in an **agile team environment** to deliver features.",
-      "Managed version control and codebase integrity through **Git and GitHub workflows**."
+      "Built **responsive frontend interfaces** and interactive components using **React.js**.",
+      "Connected UI views to **backend Express.js endpoints** and handled client-side form validation.",
+      "Supported feature delivery in an **agile team** using **Git and GitHub** branch workflows."
     ],
-    skills: ["React.js", "Node.js", "Express.js", "Git", "GitHub"]
+    skills: ["React.js", "JavaScript", "Node.js", "Express.js", "Git", "GitHub"]
   }
 ];
 
 const CompanyLogo = ({ company }) => {
-  const isNovius = company.toLowerCase().includes("novius");
-  const isTeconsy = company.toLowerCase().includes("teconsy");
+  const lower = company.toLowerCase();
+  const isNovius = lower.includes("novius");
+  const isBrainchain = lower.includes("brainchain");
+  const isTechonsy = lower.includes("techonsy") || lower.includes("teconsy");
   
   const gradient = isNovius 
     ? "from-[#ce5670] to-[#b53c56]" 
-    : isTeconsy 
-      ? "from-blue-400 to-indigo-600" 
-      : "from-neutral-400 to-neutral-600";
+    : isBrainchain
+      ? "from-violet-500 to-purple-600"
+      : isTechonsy 
+        ? "from-blue-400 to-indigo-600" 
+        : "from-neutral-400 to-neutral-600";
       
   const letter = company.charAt(0).toUpperCase();
   
@@ -281,18 +299,24 @@ export default function Experience({ isSection = false }) {
   const gridRef = useRef(null);
   const [dimensions, setDimensions] = useState({ width: 1000, height: 600 });
   const [isMobile, setIsMobile] = useState(false);
+  const [selectedId, setSelectedId] = useState(experiences[0].id);
+  const activeExp = experiences.find((e) => e.id === selectedId) || experiences[0];
 
-  // Framer Motion Scroll Progress Binding for Timeline Drawing
+  // Framer Motion Scroll Progress Binding for Back-to-Front Reveal
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"]
+    offset: ["start 92%", "start 32%"]
   });
 
-  const pathProgress = useSpring(scrollYProgress, {
+  const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 90,
-    damping: 25,
+    damping: 22,
     restDelta: 0.001
   });
+
+  const sectionScale = useTransform(smoothProgress, [0, 1], [0.88, 1]);
+  const sectionOpacity = useTransform(smoothProgress, [0, 1], [0.15, 1]);
+  const sectionY = useTransform(smoothProgress, [0, 1], [48, 0]);
 
   // Track Layout Sizes for Precise S-Curve Mathematics
   useEffect(() => {
@@ -362,8 +386,12 @@ export default function Experience({ isSection = false }) {
           </p>
         </div>
 
-        {/* Outer relative grid container that holds the SVG background timeline */}
-        <div ref={gridRef} className="w-full relative mt-6">
+        {/* Outer relative grid container with back-to-front scroll reveal */}
+        <motion.div
+          ref={gridRef}
+          className="w-full relative mt-6"
+          style={{ scale: sectionScale, opacity: sectionOpacity, y: sectionY }}
+        >
           
           {/* Responsive Self-Drawing SVG Timeline Path */}
           {!isMobile && (
@@ -394,109 +422,110 @@ export default function Experience({ isSection = false }) {
                   strokeWidth="2.8"
                   strokeLinecap="round"
                   className="drop-shadow-[0_0_8px_rgba(96,165,250,0.4)]"
-                  style={{ pathLength: pathProgress }}
+                  style={{ pathLength: smoothProgress }}
                 />
               </svg>
             </div>
           )}
 
-          {/* Desktop Layout: Side-by-side cards with S-curve connection */}
-          <div className="hidden md:grid grid-cols-2 gap-8 lg:gap-12 w-full relative z-10 items-start">
-            {/* Left Card: Novius Technologies (Date connection on top) */}
-            <motion.div 
-              className="w-full flex flex-col"
-              initial={{ opacity: 0, y: 60, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ type: "spring", stiffness: 60, damping: 15, mass: 1 }}
-            >
-              {/* Top Connector */}
-              <div className="flex flex-col items-center w-full mb-3 shrink-0">
-                <span className="px-4.5 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 font-sans text-xs sm:text-sm font-bold shadow-sm z-10 select-none">
-                  {experiences[0].duration}
-                </span>
-                
-                {/* Pulsing Radar Node */}
-                <div className="z-10 -mt-0.5">
-                  <PulsingRadarNode themeColor="#10b981" />
-                </div>
-                
-                <div className="w-[1.5px] h-9 bg-emerald-500/40 dark:bg-emerald-500/30" />
-              </div>
+          {/* Desktop Layout: Interactive Split-Tab Format */}
+          <div className="hidden md:grid grid-cols-12 gap-8 w-full relative z-10 items-start">
+            {/* Left Column: Role Selector Tabs */}
+            <div className="col-span-4 flex flex-col gap-3">
+              {experiences.map((exp) => {
+                const isActive = exp.id === selectedId;
+                return (
+                  <button
+                    key={exp.id}
+                    type="button"
+                    onClick={() => setSelectedId(exp.id)}
+                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center gap-4 ${
+                      isActive
+                        ? 'bg-[#fafafa] dark:bg-neutral-900/90 border-[#ce5670]/40 shadow-[0_10px_30px_rgba(206,86,112,0.08)]'
+                        : 'bg-[#fafafa]/40 dark:bg-[#0a0a0a]/40 border-neutral-200/50 dark:border-white/5 hover:border-neutral-300 dark:hover:border-white/15 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <CompanyLogo company={exp.company} />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-sans text-sm font-bold text-neutral-900 dark:text-white truncate">
+                        {exp.role}
+                      </p>
+                      <p className="font-sans text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+                        {exp.company}
+                      </p>
+                      <span className="inline-block mt-1.5 font-mono text-[11px] font-semibold text-[#ce5670] dark:text-[#f8a8b8]">
+                        {exp.duration}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-              <motion.div
-                className="w-full origin-center cursor-pointer"
-                animate={{
-                  y: [0, -8, 0],
-                  rotate: [0.5, 1.5, 0.5]
-                }}
-                transition={{
-                  y: { repeat: Infinity, duration: 6.2, ease: "easeInOut" },
-                  rotate: { repeat: Infinity, duration: 6.2, ease: "easeInOut" }
-                }}
-                whileHover={{ y: -6, scale: 1.02, rotate: 0 }}
-              >
-                <ExperienceCard exp={experiences[0]} />
-              </motion.div>
-            </motion.div>
-
-            {/* Right Card: Teconsy (Date connection at bottom) */}
-            <motion.div 
-              className="w-full flex flex-col"
-              initial={{ opacity: 0, y: 60, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ type: "spring", stiffness: 60, damping: 15, mass: 1, delay: 0.15 }}
-            >
-              <motion.div
-                className="w-full origin-center cursor-pointer"
-                animate={{
-                  y: [0, 8, 0],
-                  rotate: [-0.5, -1.5, -0.5]
-                }}
-                transition={{
-                  y: { repeat: Infinity, duration: 6.8, ease: "easeInOut" },
-                  rotate: { repeat: Infinity, duration: 6.8, ease: "easeInOut" }
-                }}
-                whileHover={{ y: -6, scale: 1.02, rotate: 0 }}
-              >
-                <ExperienceCard exp={experiences[1]} />
-              </motion.div>
-
-              {/* Bottom Connector */}
-              <div className="flex flex-col items-center w-full mt-3 shrink-0">
-                <div className="w-[1.5px] h-9 bg-blue-400/40 dark:bg-blue-400/30" />
-                
-                {/* Pulsing Radar Node */}
-                <div className="z-10 -mt-0.5">
-                  <PulsingRadarNode themeColor="#60a5fa" />
-                </div>
-                
-                <span className="px-4.5 py-1.5 rounded-full border border-blue-200 dark:border-blue-800/40 bg-blue-50/50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 font-sans text-xs sm:text-sm font-bold shadow-sm z-10 select-none">
-                  {experiences[1].duration}
-                </span>
-              </div>
-            </motion.div>
+            {/* Right Column: Active Experience Details */}
+            <div className="col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeExp.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <ExperienceCard exp={activeExp} isMobileCard={true} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
 
-          {/* Stacked Mobile Layout */}
-          <div className="flex flex-col gap-6 w-full md:hidden relative z-10">
-            {experiences.map((exp) => (
-              <motion.div 
-                key={exp.id} 
-                className="w-full origin-center relative"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ type: "spring", stiffness: 100, damping: 15 }}
-                whileTap={{ scale: 0.99 }}
-              >
-                <ExperienceCard exp={exp} isMobileCard={true} />
-              </motion.div>
-            ))}
+          {/* Mobile Layout: Vertical Accordion (details appear directly below selected job) */}
+          <div className="flex flex-col gap-3 w-full md:hidden relative z-10">
+            {experiences.map((exp) => {
+              const isActive = exp.id === selectedId;
+              return (
+                <div key={exp.id} className="flex flex-col gap-2.5 w-full">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(isActive ? null : exp.id)}
+                    className={`w-full text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center gap-3.5 ${
+                      isActive
+                        ? 'bg-[#fafafa] dark:bg-neutral-900/90 border-[#ce5670]/40 shadow-[0_8px_24px_rgba(206,86,112,0.08)]'
+                        : 'bg-[#fafafa]/40 dark:bg-[#0a0a0a]/40 border-neutral-200/50 dark:border-white/5 opacity-75'
+                    }`}
+                  >
+                    <CompanyLogo company={exp.company} />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-sans text-sm font-bold text-neutral-900 dark:text-white truncate">
+                        {exp.role}
+                      </p>
+                      <p className="font-sans text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+                        {exp.company}
+                      </p>
+                    </div>
+                    <span className="font-mono text-[10px] font-semibold text-[#ce5670] dark:text-[#f8a8b8] shrink-0">
+                      {exp.duration}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <ExperienceCard exp={exp} isMobileCard={true} />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
 
-        </div>
+        </motion.div>
 
       </div>
     </section>

@@ -163,7 +163,7 @@ export default function About({ setActivePage }) {
               a little about myself
             </h1>
 
-            <div className="flex flex-col gap-2.5 lg:gap-2 text-neutral-600 dark:text-neutral-350 font-sans text-xs sm:text-sm lg:text-base xl:text-lg leading-relaxed font-light mt-1 select-text">
+            <div className="flex flex-col gap-2.5 lg:gap-2 text-neutral-600 dark:text-white font-sans text-xs sm:text-sm lg:text-base xl:text-lg leading-relaxed font-light mt-1 select-text">
               <p>
                 My journey into software development started with a curiosity for how complex systems operate under the hood. I began by coding custom web platforms, designing interactive applications, and experimenting with frontend frameworks. Over the years, I've developed a passion for writing clean, scalable code and building modern digital solutions.
               </p>
@@ -209,10 +209,9 @@ export default function About({ setActivePage }) {
                 <img 
                   src={photo.image} 
                   alt="" 
-                  className="absolute inset-0 w-full h-full object-cover opacity-12 pointer-events-none z-0" 
+                  className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none z-0" 
                 />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent z-1 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent z-1 pointer-events-none" />
 
                 <div className="flex items-center justify-between z-10">
                   <div className="w-10 h-10 rounded-xl bg-black/40 border border-white/15 flex items-center justify-center backdrop-blur-sm">
@@ -234,8 +233,6 @@ export default function About({ setActivePage }) {
               </motion.div>
             ))}
           </div>
-
-          {/* Desktop Layout: Stacked & Fanning Cards */}
           <div className="flex-1 hidden lg:flex justify-center lg:justify-end items-center relative h-[360px] sm:h-[420px] lg:h-[460px] w-full mt-6 lg:mt-0 select-none pr-0 lg:pr-24">
             <div className="relative w-[210px] h-[280px] sm:w-[240px] sm:h-[320px] lg:w-[270px] lg:h-[350px]">
               {placeholderPhotos.slice(0, 4).map((photo, index) => (
@@ -259,11 +256,11 @@ export default function About({ setActivePage }) {
                   <img 
                     src={photo.image} 
                     alt="" 
-                    className="absolute inset-0 w-full h-full object-cover opacity-12 group-hover:opacity-24 transition-opacity duration-300 pointer-events-none z-0" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500 pointer-events-none z-0" 
                   />
 
                   {/* Gradient vignette for text contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent z-1 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent z-1 pointer-events-none" />
 
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-lg z-2"
