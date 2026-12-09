@@ -397,6 +397,22 @@ export default function Home2({ activePage, setActivePage }) {
           </div>
         )}
 
+        {/* HERO AVAILABILITY */}
+        <motion.div
+          className="w-full max-w-5xl flex items-center justify-start mt-10 md:mt-14 z-10"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold tracking-wide">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            Open to Software Engineer roles
+          </div>
+        </motion.div>
+
         {/* SUB-BAR DETAILS */}
         <motion.div
           className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 md:mt-16 z-10 text-[11px] sm:text-xs font-bold tracking-widest text-neutral-500 dark:text-neutral-400 font-sans uppercase"

@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
-import About from './components/About';
 import Home2 from './components/Home2';
-import Contact from './components/Contact';
-import Projects from './components/Projects';
-import Resume from './components/Resume';
 import Preloader from './components/Preloader';
+
+const About = lazy(() => import('./components/About'));
+const Contact = lazy(() => import('./components/Contact'));
+const Projects = lazy(() => import('./components/Projects'));
+const Resume = lazy(() => import('./components/Resume'));
 
 // not in use 
 // import About2 from './components/About2';
@@ -115,33 +116,35 @@ function App() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <AnimatePresence mode="wait">
-              {activePage === 'home' && (
-                <motion.div key="home" {...pageTransition}>
-                  <Home2 activePage={activePage} setActivePage={setActivePage} />
-                </motion.div>
-              )}
-              {activePage === 'about' && (
-                <motion.div key="about" {...pageTransition}>
-                  <About setActivePage={setActivePage} />
-                </motion.div>
-              )}
-              {activePage === 'projects' && (
-                <motion.div key="projects" {...pageTransition}>
-                  <Projects setActivePage={setActivePage} />
-                </motion.div>
-              )}
-              {activePage === 'resume' && (
-                <motion.div key="resume" {...pageTransition}>
-                  <Resume setActivePage={setActivePage} />
-                </motion.div>
-              )}
-              {activePage === 'connect' && (
-                <motion.div key="connect" {...pageTransition}>
-                  <Contact activePage={activePage} setActivePage={setActivePage} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <Suspense fallback={null}>
+              <AnimatePresence mode="wait">
+                {activePage === 'home' && (
+                  <motion.div key="home" {...pageTransition}>
+                    <Home2 activePage={activePage} setActivePage={setActivePage} />
+                  </motion.div>
+                )}
+                {activePage === 'about' && (
+                  <motion.div key="about" {...pageTransition}>
+                    <About setActivePage={setActivePage} />
+                  </motion.div>
+                )}
+                {activePage === 'projects' && (
+                  <motion.div key="projects" {...pageTransition}>
+                    <Projects setActivePage={setActivePage} />
+                  </motion.div>
+                )}
+                {activePage === 'resume' && (
+                  <motion.div key="resume" {...pageTransition}>
+                    <Resume setActivePage={setActivePage} />
+                  </motion.div>
+                )}
+                {activePage === 'connect' && (
+                  <motion.div key="connect" {...pageTransition}>
+                    <Contact activePage={activePage} setActivePage={setActivePage} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </Suspense>
           </motion.main>
         )}
       </div>
