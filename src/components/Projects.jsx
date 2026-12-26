@@ -134,11 +134,11 @@ const itemVariants = {
 const allProjects = [
   {
     id: 1,
-    title: "Cravely - Delivery AI App",
+    title: "Cravely - AI Food Delivery App",
     description: "An AI-powered full-stack MERN food delivery platform featuring an intelligent Gemini API chatbot for natural-language ordering, personalized dish recommendations, real-time order tracking, and secure Stripe and Razorpay payments.",
     skills: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Stripe", "Razorpay", "Tailwind CSS"],
-    github: "https://github.com/NVS-Shreya-Mhaisne/FoodFrontend",
-    live: "https://food-frontend-woad.vercel.app/",
+    github: "https://github.com/NVS-Shreya-Mhaisne/Food-2.0",
+    live: "https://cravely-frontend.vercel.app/",
     image: foodFrontendImg,
   },
   {
