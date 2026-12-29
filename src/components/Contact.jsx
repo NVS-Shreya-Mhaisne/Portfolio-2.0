@@ -62,10 +62,15 @@ export default function Contact() {
   // Easter Egg Unlocked States
   const [unlockedCoffee, setUnlockedCoffee] = useState(false);
   const [unlockedBug, setUnlockedBug] = useState(false);
+  const secretsFound = (unlockedCoffee ? 1 : 0) + (unlockedBug ? 1 : 0);
+
+  // Copy Email State
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [formState, setFormState] = useState('idle'); // idle, sending, success
+  const [formState, setFormState] = useState('idle'); // idle, sending, success, error
+  const [errorMessage, setErrorMessage] = useState('');
   const [showPlane, setShowPlane] = useState(false);
 
   useEffect(() => {
@@ -98,25 +103,55 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('pshreeya050@gmail.com');
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = 'mailto:pshreeya050@gmail.com';
+    }
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormState('sending');
-    
-    // Simulate sending time
-    setTimeout(() => {
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/pshreeya050@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `Portfolio Inquiry from ${formData.name}`,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
       setFormState('success');
       setShowPlane(true);
-      
-      // Reset plane animation after it flies away
       setTimeout(() => {
         setShowPlane(false);
       }, 2000);
-    }, 1200);
+    } catch {
+      setFormState('error');
+      setErrorMessage('Could not send right now. Please email pshreeya050@gmail.com directly.');
+    }
   };
 
   const handleReset = () => {
     setFormData({ name: '', email: '', message: '' });
     setFormState('idle');
+    setErrorMessage('');
   };
 
   return (
@@ -151,6 +186,31 @@ export default function Contact() {
         <p className="font-handwritten text-lg sm:text-xl text-neutral-500 dark:text-neutral-400 mt-2 text-center">
           {isMobile ? "(feel free to check the info and links below!)" : "(everything on this board is draggable! feel free to organize it)"}
         </p>
+
+        {/* Quick Status, Copy Email & Secrets Counter */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mt-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-sans text-xs font-medium">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            Open to SDE / Full-Stack roles · Replies within 24h
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 hover:border-[#ce5670]/50 text-neutral-700 dark:text-neutral-200 font-sans text-xs font-semibold shadow-sm transition-all cursor-pointer active:scale-95"
+          >
+            <span>{copiedEmail ? 'Copied to clipboard! ✓' : 'Copy pshreeya050@gmail.com'}</span>
+          </button>
+
+          {!isMobile && (
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 font-handwritten text-sm">
+              <span>{secretsFound === 2 ? '🎉 2/2 secrets found!' : `🔍 ${secretsFound}/2 secrets found`}</span>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Draggable Bulletin Board */}
@@ -281,6 +341,9 @@ export default function Contact() {
               </div>
 
               {/* Send Button with paperclip decorative overlay */}
+              {formState === 'error' && errorMessage && (
+                <p className="font-sans text-xs text-rose-500 mb-3">{errorMessage}</p>
+              )}
               <button 
                 type="submit" 
                 disabled={formState === 'sending'}
