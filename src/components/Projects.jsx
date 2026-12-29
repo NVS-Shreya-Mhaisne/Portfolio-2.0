@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconMap, brandColors } from './Skills';
 import hotelBookingImg from '../assests/hotelBooking.png';
 import netflixCloneImg from '../assests/netflix-clone.png';
-import foodFrontendImg from '../assests/food-frontend.png';
+import foodFrontendImg from '../assests/creavely.png';
 
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);

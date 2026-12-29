@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
-import resumePDF from '../assests/Shreya Mhaisne.pdf';
+import { motion, AnimatePresence } from 'framer-motion';
+import resumePDF from '../assests/Shreya_Mhaisne (4).pdf';
+import resumePreview from '../assests/resume-preview.png';
 
 import { useState } from 'react';
 
@@ -62,6 +63,7 @@ const DownloadIcon = ({ isHovered }) => {
 
 export default function Resume({ setActivePage }) {
   const [isDownloadHovered, setIsDownloadHovered] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   const handleDownload = () => {
     const link = document.createElement('a');
@@ -118,7 +120,7 @@ export default function Resume({ setActivePage }) {
         <div className="flex flex-col sm:flex-row items-center gap-4 justify-center">
           {/* View Button */}
           <motion.button
-            onClick={() => window.open(resumePDF, '_blank')}
+            onClick={() => setShowPreview((prev) => !prev)}
             className="flex items-center gap-3 border border-neutral-200 dark:border-white/10 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 text-neutral-800 dark:text-neutral-200 px-6 py-3.5 rounded-full font-sans text-sm font-bold shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
@@ -129,7 +131,7 @@ export default function Resume({ setActivePage }) {
                 <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
               </svg>
             </span>
-            View Resume
+            {showPreview ? 'Hide Resume' : 'View Resume'}
           </motion.button>
 
           {/* Download Button */}
@@ -150,6 +152,26 @@ export default function Resume({ setActivePage }) {
         </div>
       </motion.div>
 
+      {/* Resume Preview Screenshot */}
+      <AnimatePresence>
+        {showPreview && (
+          <motion.div
+            className="w-full max-w-4xl mx-auto px-6 pb-24"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ type: 'spring', stiffness: 80, damping: 18 }}
+          >
+            <div className="rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-white shadow-xl dark:shadow-2xl">
+              <img
+                src={resumePreview}
+                alt="Shreya Mhaisne Resume Preview"
+                className="w-full h-auto block"
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </section>
   );

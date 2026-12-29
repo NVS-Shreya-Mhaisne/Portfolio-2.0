@@ -165,10 +165,10 @@ export default function About({ setActivePage }) {
 
             <div className="flex flex-col gap-2.5 lg:gap-2 text-neutral-600 dark:text-white font-sans text-xs sm:text-sm lg:text-base xl:text-lg leading-relaxed font-light mt-1 select-text">
               <p>
-                My journey into software development started with a curiosity for how complex systems operate under the hood. I began by coding custom web platforms, designing interactive applications, and experimenting with frontend frameworks. Over the years, I've developed a passion for writing clean, scalable code and building modern digital solutions.
+                My journey into software development began with a deep curiosity about how complex systems work under the hood. What started as building custom web platforms and experimenting with frontend frameworks has grown into a dedicated craft: engineering clean, scalable, and modern digital solutions.
               </p>
               <p>
-                Today, I focus on engineering premium web experiences and robust applications. I thrive at the intersection of performance, responsive UI design, and efficient database architectures. I enjoy taking ideas from concept to high-quality code that provides value to users.
+                Today, I specialize in building high-performing web experiences and resilient applications. Operating at the intersection of speed, responsive UI design, and thoughtful database architecture, I turn ideas from initial concept into production-ready software that delivers real value.
               </p>
             </div>
 
